@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="bauhaus">
+<title>Azadi Quotient — Interactive Bookstall Self-Assessment Poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* Page and surfaces */
+  --background: #f5f0e8;
+  --surface-container-low: #f2ede5;
+  --surface-container: #eee9e0;
+  --surface-container-high: #e8e3da;
+
+  /* Ink */
+  --on-surface: #1a1a1a;
+  --on-surface-variant: #4a4a4a;
+
+  /* Lines */
+  --outline: #1a1a1a;
+  --outline-variant: #d0cbc3;
+
+  /* Accents */
+  --primary: #1a1a1a;
+  --on-primary: #ffffff;
+  --primary-container: #ffcc00;
+  --on-primary-container: #1a1a1a;
+  --secondary: #e63b2e;
+  --tertiary: #0055ff;
+  --error: #cc0000;
+  --on-error: #ffffff;
+
+  /* Data series, in order of use */
+  --data-1: #e63b2e;
+  --data-2: #0055ff;
+  --data-3: #1a1a1a;
+  --data-4: #9a7300;
+  --data-context: #b5afa5;
+
+  /* Fonts */
+  --font-headline: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-label: 'Space Grotesk', sans-serif;
+
+  /* Shape */
+  --rounded: 0.125rem;
+  --rounded-lg: 0.25rem;
+  --rounded-full: 0.75rem;
+
+  /* Style effects */
+  --border-thick: 3px solid var(--outline);
+  --border-medium: 2px solid var(--outline);
+  --offset-shadow: 5px 5px 0 var(--outline);
+  --offset-shadow-sm: 3px 3px 0 var(--outline);
+  --rule-heavy: 6px solid var(--outline);
+
+  /* Shared semantic & focus tokens */
+  --positive: #156d37;
+  --warning: #7a5800;
+  --focus: var(--tertiary);
+
+  /* Type scale (tool baseline + Bauhaus display push) */
+  --display-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.5rem);
+  --headline-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.25rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+  --label-size: 0.75rem;
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.58;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1260px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Bauhaus geometric blocks and rules */
+.block {
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  box-shadow: var(--offset-shadow);
+  background: var(--surface-container-low);
+  padding: var(--space-lg);
+}
+
+.block-yellow {
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  box-shadow: var(--offset-shadow);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  padding: var(--space-lg);
+}
+
+.block-blue {
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  box-shadow: var(--offset-shadow);
+  background: var(--tertiary);
+  color: var(--on-primary);
+  padding: var(--space-lg);
+}
+
+.divider {
+  border: 0;
+  border-top: var(--rule-heavy);
+  margin: 0;
+}
+
+/* Section openings with one-accent rule and solid kicker */
+.section-open {
+  --accent: var(--tertiary);
+  border-top: var(--space-sm) solid var(--accent);
+  padding-top: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+.section-open.accent-red { --accent: var(--secondary); }
+.section-open.accent-yellow { --accent: var(--primary-container); }
+.section-open.accent-black { --accent: var(--primary); }
+.section-open.accent-blue { --accent: var(--tertiary); }
+
+.kicker {
+  display: inline-block;
+  width: fit-content;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+}
+.kicker-yellow {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border: var(--border-medium);
+}
+.kicker-blue {
+  background: var(--tertiary);
+  color: var(--on-primary);
+}
+
+/* Poster Masthead */
+.poster-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+  border-top: var(--rule-heavy);
+  padding-top: var(--space-lg);
+}
+
+.hero-main {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.poster-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--display-size);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--on-surface);
+}
+.poster-title mark {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  padding-inline: var(--space-xs);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.hero-lede {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--on-surface-variant);
+  font-size: var(--subhead-size);
+  line-height: 1.48;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: center;
+  padding-top: var(--space-xs);
+}
+
+/* Poster Key Figure Strip inside Hero Right Column */
+.poster-stats {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.figure-tile {
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  box-shadow: var(--offset-shadow-sm);
+  background: var(--surface-container-low);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+}
+.figure-tile.is-accent {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.figure-label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.figure-val {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.35rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.figure-caption {
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  line-height: 1.35;
+}
+.figure-tile.is-accent .figure-caption {
+  color: var(--on-primary-container);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  box-shadow: var(--offset-shadow-sm);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  text-decoration: none;
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  transition: transform var(--dur-micro) var(--ease-out),
+              box-shadow var(--dur-micro) var(--ease-out),
+              background-color var(--dur-micro) var(--ease-out),
+              color var(--dur-micro) var(--ease-out);
+}
+.btn:hover:not(:disabled) {
+  background: var(--primary);
+  color: var(--on-primary);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--offset-shadow);
+}
+.btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.btn-blue {
+  background: var(--tertiary);
+  color: var(--on-primary);
+}
+.btn-blue:hover:not(:disabled) {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-sm {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+}
+.btn.is-active {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.btn.is-armed {
+  background: var(--error);
+  color: var(--on-error);
+}
+
+/* Headings */
+h2.section-heading {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--headline-size);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+.section-sub {
+  margin: 0;
+  max-width: 65ch;
+  color: var(--on-surface-variant);
+}
+
+/* Main Interactive Assessment Workspace (Input Left / Live Result Right) */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.preset-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+  padding: var(--space-md);
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+}
+.toolbar-label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-right: var(--space-xs);
+}
+
+/* Progress strip */
+.progress-box {
+  display: grid;
+  gap: var(--space-sm);
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  padding: var(--space-md);
+}
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+.progress-track {
+  height: 18px;
+  width: 100%;
+  border: var(--border-medium);
+  background: var(--background);
+  position: relative;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--tertiary);
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+/* Questions List */
+.questions-stack {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.question-card {
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  box-shadow: var(--offset-shadow-sm);
+  background: var(--surface-container-low);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+.question-card.is-answered {
+  border-left-width: 8px;
+}
+
+.q-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.q-num-badge {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+}
+.q-dim-tag {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: var(--border-medium);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+}
+
+.q-prompt {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.options-grid {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.option-btn {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-medium);
+  border-radius: var(--rounded);
+  background: var(--background);
+  color: var(--on-surface);
+  cursor: pointer;
+  font-size: var(--body-size);
+  line-height: 1.4;
+  transition: background-color var(--dur-micro) var(--ease-out),
+              transform var(--dur-micro) var(--ease-out),
+              box-shadow var(--dur-micro) var(--ease-out);
+}
+.option-btn:hover {
+  background: var(--surface-container-high);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--offset-shadow-sm);
+}
+.option-btn[aria-checked="true"] {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  box-shadow: var(--offset-shadow-sm);
+  font-weight: 600;
+}
+
+.option-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: var(--border-medium);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+}
+.option-btn[aria-checked="true"] .option-key {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.option-pts {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Live Result Panel */
+.results-panel {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.score-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+  border-bottom: var(--border-thick);
+  padding-bottom: var(--space-md);
+}
+
+.score-big {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 2rem + 2vw, 3.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.score-denom {
+  font-size: 0.42em;
+  color: var(--on-surface-variant);
+  letter-spacing: 0;
+}
+
+.tier-callout {
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  display: grid;
+  gap: var(--space-xs);
+}
+.tier-callout.is-empty {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+.tier-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+
+/* Bauhaus 4-Dimension Chart (solid bars, 2px black axis, direct labels) */
+.chart-frame {
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-md);
+}
+.chart-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1rem;
+  border-bottom: var(--border-thick);
+  padding-bottom: var(--space-xs);
+}
+.dim-bars {
+  display: grid;
+  gap: var(--space-md);
+  border-left: 2px solid var(--outline);
+  border-bottom: 2px solid var(--outline);
+  padding: var(--space-sm) var(--space-sm) var(--space-md) var(--space-md);
+  background: var(--background);
+}
+.dim-row {
+  display: grid;
+  gap: var(--space-xs);
+}
+.dim-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.dim-track {
+  height: 22px;
+  background: var(--surface-container-high);
+  border: 2px solid var(--outline);
+  position: relative;
+}
+.dim-bar {
+  height: 100%;
+  width: 0%;
+  transition: width var(--dur-short) var(--ease-out);
+}
+.dim-bar.series-1 { background: var(--data-1); }
+.dim-bar.series-2 { background: var(--data-2); }
+.dim-bar.series-3 { background: var(--data-3); }
+.dim-bar.series-4 { background: var(--data-4); }
+
+/* Priority Recs Box */
+.recs-summary-list {
+  display: grid;
+  gap: var(--space-sm);
+}
+.rec-mini-card {
+  border: var(--border-medium);
+  border-radius: var(--rounded);
+  background: var(--background);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+}
+.rec-mini-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1rem;
+}
+.rec-mini-reason {
+  font-size: 0.84rem;
+  color: var(--on-surface-variant);
+}
+
+/* Tiers Section */
+.tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.tier-card {
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  box-shadow: var(--offset-shadow);
+  background: var(--surface-container-low);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+}
+.tier-card.is-current-tier {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.tier-range-tag {
+  display: inline-block;
+  width: fit-content;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--border-medium);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.tier-card h3 {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+.tier-books-line {
+  border-top: var(--border-medium);
+  padding-top: var(--space-sm);
+  margin-top: var(--space-xs);
+  font-size: 0.875rem;
+}
+
+/* Scoring Matrix Table */
+.table-wrap {
+  overflow-x: auto;
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+}
+table.bauhaus-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9375rem;
+}
+table.bauhaus-table thead th {
+  background: var(--surface-container-high);
+  border-bottom: var(--border-thick);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: var(--space-md);
+}
+table.bauhaus-table tbody td {
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+table.bauhaus-table tbody tr.is-active-row {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-weight: 600;
+}
+.num-col {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Bookstall Catalog Grid */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.book-wrapper {
+  container-type: inline-size;
+}
+.book-card {
+  height: 100%;
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  box-shadow: var(--offset-shadow);
+  background: var(--surface-container-low);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+  align-content: start;
+}
+.book-card.is-recommended {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.book-inner {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: start;
+}
+@container (max-width: 380px) {
+  .book-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+.book-cover-svg {
+  width: 100%;
+  max-width: 112px;
+  height: auto;
+  border: var(--border-thick);
+  background: var(--background);
+  display: block;
+}
+
+.book-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.book-subtitle {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-surface-variant);
+  margin-top: var(--space-xs);
+}
+.book-card.is-recommended .book-subtitle {
+  color: var(--on-primary-container);
+}
+
+.book-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.tag {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: var(--border-medium);
+  border-radius: var(--rounded);
+  padding: 2px var(--space-sm);
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+.tag-blue {
+  background: var(--tertiary);
+  color: var(--on-primary);
+}
+.tag-yellow {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.tag-black {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.book-inquiry {
+  border-left: 4px solid var(--outline);
+  padding-left: var(--space-md);
+  font-size: 0.9375rem;
+}
+.book-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  border-top: var(--border-medium);
+  padding-top: var(--space-md);
+}
+
+/* Shortlist & Export Panel */
+.stall-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.inline-status {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tertiary);
+  min-height: 1.25em;
+}
+
+/* Link style */
+.bauhaus-link {
+  color: var(--tertiary);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  font-weight: 600;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+}
+.bauhaus-link:hover {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+/* Responsive page shifts */
+@media (max-width: 920px) {
+  .poster-hero,
+  .workspace-grid,
+  .stall-footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md);
+    gap: var(--space-lg);
+  }
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+  .score-header-row {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<main class="page-grid">
+
+  <!-- HERO MASTHEAD -->
+  <header class="poster-hero">
+    <div class="hero-main">
+      <span class="kicker">Bookstall Interactive Poster · Self-Inquiry Edition</span>
+      <h1 class="poster-title">How Free Are You? Check Your <mark>Azadi Quotient</mark>.</h1>
+      <p class="hero-lede">
+        Freedom is rarely lost to locked doors—it is quietly traded away to fear, borrowed expectations, and unexamined habit. Answer 10 honest questions to measure your inner freedom across four dimensions and match with the right book at this stall.
+      </p>
+      <div class="hero-actions">
+        <a href="#assessment-section" class="btn btn-primary">Take the 10-Question Check</a>
+        <a href="#books-section" class="btn">Browse All 6 Books</a>
+        <button type="button" class="btn btn-blue" onclick="scrollToTiers()">View Scoring Tiers</button>
+      </div>
+    </div>
+
+    <aside class="poster-stats" aria-label="Assessment Poster Summary">
+      <div class="stat-grid">
+        <div class="figure-tile is-accent">
+          <span class="figure-label">Questionnaire</span>
+          <span class="figure-val">10 Qs</span>
+          <span class="figure-caption">0–3 points per question across 4 dimensions</span>
+        </div>
+        <div class="figure-tile">
+          <span class="figure-label">Total Scale</span>
+          <span class="figure-val">0–30</span>
+          <span class="figure-caption">Converted into a 0–100% Azadi Quotient index</span>
+        </div>
+        <div class="figure-tile">
+          <span class="figure-label">Scoring Tiers</span>
+          <span class="figure-val">4 Tiers</span>
+          <span class="figure-caption">From Borrowed Script to Unborrowed Life</span>
+        </div>
+        <div class="figure-tile">
+          <span class="figure-label">Stall Picks</span>
+          <span class="figure-val">6 Books</span>
+          <span class="figure-caption">Matched to your tier and primary blind spot</span>
+        </div>
+      </div>
+    </aside>
+  </header>
+
+  <hr class="divider">
+
+  <!-- SECTION 1: INTERACTIVE 10-QUESTION ASSESSMENT + LIVE SCOREBOARD -->
+  <section id="assessment-section" class="section-open accent-yellow">
+    <span class="kicker kicker-yellow">Part 01 · 10-Question Self-Assessment</span>
+    <h2 class="section-heading">Answer honestly—nobody sees your score unless you share it.</h2>
+    <p class="section-sub">
+      Select the response that reflects your actual daily behavior rather than your ideal self. Your score, tier placement, dimension profile, and book recommendations update immediately on the right.
+    </p>
+
+    <div class="preset-toolbar" role="group" aria-label="Demo Profiles and Reset Controls">
+      <span class="toolbar-label">Quick Preview:</span>
+      <button type="button" class="btn btn-sm" onclick="applyPreset('fearBound')">Demo: Fear-Bound (5/30)</button>
+      <button type="button" class="btn btn-sm" onclick="applyPreset('restless')">Demo: Restless Seeker (13/30)</button>
+      <button type="button" class="btn btn-sm" onclick="applyPreset('threshold')">Demo: Threshold (20/30)</button>
+      <button type="button" class="btn btn-sm" onclick="applyPreset('unborrowed')">Demo: Unborrowed (27/30)</button>
+      <button type="button" id="btn-reset-quiz" class="btn btn-sm" onclick="handleResetQuiz(this)">Reset All</button>
+    </div>
+
+    <div class="workspace-grid">
+      <!-- LEFT: 10 QUESTIONS -->
+      <div class="questions-stack">
+        <div class="progress-box">
+          <div class="progress-meta">
+            <span class="figure-label" id="progress-label">0 of 10 Questions Answered</span>
+            <span class="figure-label" id="progress-pct">0% Complete</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div id="questions-container" class="questions-stack"></div>
+      </div>
+
+      <!-- RIGHT: LIVE AZADI QUOTIENT SCOREBOARD -->
+      <div class="results-panel">
+        <div class="block" id="scoreboard-card">
+          <div class="score-header-row">
+            <div>
+              <span class="figure-label">Your Azadi Quotient</span>
+              <div class="score-big" id="score-display">— <span class="score-denom">/ 30</span></div>
+            </div>
+            <div style="text-align: right;">
+              <span class="figure-label">Freedom Index</span>
+              <div class="figure-val" id="index-display">—%</div>
+            </div>
+          </div>
+
+          <div class="tier-callout is-empty" id="tier-callout" style="margin-top: var(--space-md);">
+            <span class="figure-label" id="tier-badge">Awaiting Responses</span>
+            <h3 class="tier-title" id="tier-name">Answer the 10 questions to reveal your tier</h3>
+            <p id="tier-summary" style="margin: 0;">
+              Your answers map across Fear &amp; Conformity, Emotional Clarity, Mind &amp; Struggle, and Living Agency—or click any Quick Preview button above to see how scoring works.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4-DIMENSION PROFILE BAR CHART -->
+        <div class="chart-frame">
+          <h3 class="chart-title">Four-Dimension Freedom Profile</h3>
+          <div class="dim-bars" id="dimension-chart"></div>
+          <div style="font-size: 0.84rem; color: var(--on-surface-variant);" id="blindspot-note">
+            Complete at least 4 questions to spotlight your primary growth blind spot.
+          </div>
+        </div>
+
+        <!-- PERSONALIZED BOOKSTALL RECOMMENDATIONS -->
+        <div class="block-blue" id="recs-panel">
+          <span class="kicker kicker-yellow">Recommended at This Bookstall</span>
+          <h3 style="margin: var(--space-sm) 0 var(--space-xs); font-family: var(--font-headline); font-size: 1.35rem;" id="recs-heading">
+            Your Reading Path Awaits
+          </h3>
+          <p style="margin: 0 0 var(--space-md); font-size: 0.9375rem;" id="recs-intro">
+            Once your responses are recorded, your primary blind-spot title and tier-matched books appear here.
+          </p>
+          <div class="recs-summary-list" id="recs-summary-list"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary btn-sm" onclick="filterBooksToRecommended()">Highlight Matches Below</button>
+            <button type="button" class="btn btn-sm" onclick="downloadResultCard()">Download Summary (.txt)</button>
+          </div>
+          <div class="inline-status" id="export-status" style="color: var(--on-primary); margin-top: var(--space-xs);"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- SECTION 2: SCORING TIERS -->
+  <section id="tiers-section" class="section-open accent-blue">
+    <span class="kicker kicker-blue">Part 02 · Scoring Tiers &amp; Interpretation</span>
+    <h2 class="section-heading">Four stages from borrowed living to inner clarity.</h2>
+    <p class="section-sub">
+      A score is not a grade—it is a mirror showing where psychological conditioning still steers your decisions. When you complete the assessment, your active tier lights up below.
+    </p>
+
+    <div class="tiers-grid" id="tiers-cards-grid"></div>
+
+    <div class="table-wrap">
+      <table class="bauhaus-table" aria-label="Azadi Quotient Scoring Tiers Reference">
+        <thead>
+          <tr>
+            <th>Tier</th>
+            <th class="num-col">Raw Score</th>
+            <th class="num-col">Freedom Index</th>
+            <th>Core Pattern</th>
+            <th>Primary Book Recommendations</th>
+          </tr>
+        </thead>
+        <tbody id="tiers-table-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- SECTION 3: BOOKSTALL READING GUIDE (ALL 6 BOOKS) -->
+  <section id="books-section" class="section-open accent-red">
+    <span class="kicker">Part 03 · Featured Bookstall Titles</span>
+    <h2 class="section-heading">Six books for six faces of inner bondage—and freedom.</h2>
+    <p class="section-sub">
+      Filter by your assessment matches, explore by theme, or build a personal bookstall pick list to carry to the counter.
+    </p>
+
+    <div class="filter-row" role="group" aria-label="Filter Book Recommendations">
+      <span class="toolbar-label">Filter:</span>
+      <button type="button" class="btn btn-sm is-active" data-filter="all" onclick="setBookFilter('all', this)">All 6 Books</button>
+      <button type="button" class="btn btn-sm" data-filter="recommended" onclick="setBookFilter('recommended', this)">My Score Matches</button>
+      <button type="button" class="btn btn-sm" data-filter="fear-emotion" onclick="setBookFilter('fear-emotion', this)">Fear &amp; Emotions</button>
+      <button type="button" class="btn btn-sm" data-filter="mind-struggle" onclick="setBookFilter('mind-struggle', this)">Mind &amp; Struggle</button>
+      <button type="button" class="btn btn-sm" data-filter="freedom-agency" onclick="setBookFilter('freedom-agency', this)">Freedom &amp; New Story</button>
+      <button type="button" class="btn btn-sm" data-filter="shortlist" onclick="setBookFilter('shortlist', this)">My Stall Pick List (<span id="shortlist-count">0</span>)</button>
+    </div>
+
+    <div class="books-grid" id="books-grid"></div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- SECTION 4: STALL PICK LIST & METHODOLOGY -->
+  <section class="section-open accent-black">
+    <span class="kicker">Part 04 · Visitor Shortlist &amp; Assessment Method</span>
+    <div class="stall-footer-grid">
+      <div class="block">
+        <h2 class="section-heading" style="margin-bottom: var(--space-sm);">Your Bookstall Pick List</h2>
+        <p style="margin: 0 0 var(--space-md); color: var(--on-surface-variant);" id="shortlist-empty-msg">
+          You have not added any books to your stall pick list yet. Click "Add to Pick List" on any recommended book above to keep a counter checklist.
+        </p>
+        <ul id="shortlist-items" style="margin: 0 0 var(--space-md); padding-left: 1.25rem; display: grid; gap: var(--space-xs);"></ul>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+          <button type="button" class="btn btn-primary btn-sm" onclick="downloadResultCard()">Export Score &amp; Pick List</button>
+          <button type="button" class="btn btn-sm" onclick="clearShortlist()">Clear Pick List</button>
+        </div>
+      </div>
+
+      <div class="block" style="background: var(--surface-container);">
+        <h3 style="margin: 0 0 var(--space-sm); font-family: var(--font-headline); font-size: 1.2rem;">How the Azadi Quotient Works</h3>
+        <p style="margin: 0 0 var(--space-sm); font-size: 0.9375rem;">
+          Each of the 10 questions scores from <strong>0 (habitual conditioning)</strong> to <strong>3 (clarity-led autonomy)</strong>, totaling 30 points across four dimensions: Fear &amp; Conformity (9 pts), Emotional Clarity (6 pts), Mind &amp; Struggle (9 pts), and Living Agency (6 pts).
+        </p>
+        <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+          Source basis: Adapted for bookstall self-inquiry from the <em>Azadi Quotient</em> presentation structure and featured Hindi/English bookstall catalog (<em>Dar</em>, <em>Bhavnayein</em>, <em>Azadi 2.0</em>, <em>Man</em>, <em>Sangharsh</em>, and <em>Likhni Hai Nai Kahani?</em>).
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<api-shim></api-shim>
+<script>
+const DIMENSIONS = [
+  { id: `fear`, label: `Fear & Conformity`, maxPoints: 9, seriesClass: `series-1`, bookId: `dar` },
+  { id: `emotion`, label: `Emotional Clarity`, maxPoints: 6, seriesClass: `series-2`, bookId: `bhavnayein` },
+  { id: `mind`, label: `Mind & Struggle`, maxPoints: 9, seriesClass: `series-3`, bookId: `man` },
+  { id: `agency`, label: `Living Agency`, maxPoints: 6, seriesClass: `series-4`, bookId: `azadi2` }
+];
+
+const QUESTIONS = [
+  {
+    id: `q1`,
+    dim: `fear`,
+    dimLabel: `Fear & Conformity`,
+    prompt: `When you hold a conviction that clashes with your family, peer circle, or workplace consensus, how do you respond?`,
+    options: [
+      { key: `A`, pts: 0, text: `I stay silent or nod along so I do not risk rejection or awkwardness.` },
+      { key: `B`, pts: 1, text: `I wait to see if someone else speaks up before hinting at my view.` },
+      { key: `C`, pts: 2, text: `I state my view plainly, even though unease lingers afterward.` },
+      { key: `D`, pts: 3, text: `I speak what is true for me directly, without needing the room to agree.` }
+    ]
+  },
+  {
+    id: `q2`,
+    dim: `fear`,
+    dimLabel: `Fear & Conformity`,
+    prompt: `When an important life or career decision offers no guaranteed safety net, what decides your next move?`,
+    options: [
+      { key: `A`, pts: 0, text: `Fear of failure or looking foolish keeps me parked where I am.` },
+      { key: `B`, pts: 1, text: `I stall while hunting for certainty and permission from others.` },
+      { key: `C`, pts: 2, text: `I inspect the real risk, accept discomfort, and move forward.` },
+      { key: `D`, pts: 3, text: `I act from clarity about what matters, unparalysed by worst-case scenarios.` }
+    ]
+  },
+  {
+    id: `q3`,
+    dim: `fear`,
+    dimLabel: `Fear & Conformity`,
+    prompt: `Examine your current ambitions—status, lifestyle, milestones. How many did you genuinely choose for yourself?`,
+    options: [
+      { key: `A`, pts: 0, text: `Almost all of them are inherited scripts of what "success" is supposed to be.` },
+      { key: `B`, pts: 1, text: `I suspect many are borrowed, yet I keep chasing them out of habit.` },
+      { key: `C`, pts: 2, text: `I have questioned several inherited goals and quietly dropped a few.` },
+      { key: `D`, pts: 3, text: `Every major pursuit I carry today has survived honest self-inquiry.` }
+    ]
+  },
+  {
+    id: `q4`,
+    dim: `emotion`,
+    dimLabel: `Emotional Clarity`,
+    prompt: `Minutes after being criticized, overlooked, or misunderstood, what is happening inside you?`,
+    options: [
+      { key: `A`, pts: 0, text: `A surge of hurt, anger, or defensiveness takes over and drives my reaction.` },
+      { key: `B`, pts: 1, text: `I feel shaken internally, though I try to hide it behind politeness.` },
+      { key: `C`, pts: 2, text: `I notice the emotional wave quickly and pause before responding.` },
+      { key: `D`, pts: 3, text: `I see the emotion without obeying it—separating fact from wounded ego.` }
+    ]
+  },
+  {
+    id: `q5`,
+    dim: `emotion`,
+    dimLabel: `Emotional Clarity`,
+    prompt: `How tightly is your daily peace tied to someone else's approval, attention, or mood?`,
+    options: [
+      { key: `A`, pts: 0, text: `Completely—one cold reply or lack of praise can derail my entire day.` },
+      { key: `B`, pts: 1, text: `Tightly—I regularly seek reassurance just to feel steady.` },
+      { key: `C`, pts: 2, text: `Moderately—I feel the pull of approval, yet I can re-center myself.` },
+      { key: `D`, pts: 3, text: `Lightly—I care deeply for people without outsourcing my inner stability.` }
+    ]
+  },
+  {
+    id: `q6`,
+    dim: `mind`,
+    dimLabel: `Mind & Struggle`,
+    prompt: `Sit alone for twenty minutes without a phone, task, or entertainment. What does your mind do?`,
+    options: [
+      { key: `A`, pts: 0, text: `The restlessness feels unbearable; I reach for a screen within minutes.` },
+      { key: `B`, pts: 1, text: `Repetitive loops of worry, comparison, or regret crowd the silence.` },
+      { key: `C`, pts: 2, text: `Thoughts keep appearing, and I can watch most of them pass unchased.` },
+      { key: `D`, pts: 3, text: `Solitude feels uncluttered, alert, and deeply restorative.` }
+    ]
+  },
+  {
+    id: `q7`,
+    dim: `mind`,
+    dimLabel: `Mind & Struggle`,
+    prompt: `When sustained effort in a worthwhile direction brings friction and hardship, how do you view the struggle?`,
+    options: [
+      { key: `A`, pts: 0, text: `As proof that I should retreat back toward whatever feels comfortable.` },
+      { key: `B`, pts: 1, text: `As an unfair grind—I swing between forcing outcomes and burning out.` },
+      { key: `C`, pts: 2, text: `As a real test showing whether my commitment goes deeper than mood.` },
+      { key: `D`, pts: 3, text: `As clarity in motion—steadfast action without bitterness or self-pity.` }
+    ]
+  },
+  {
+    id: `q8`,
+    dim: `mind`,
+    dimLabel: `Mind & Struggle`,
+    prompt: `Seeing peers race ahead in wealth, recognition, or status usually leaves you feeling:`,
+    options: [
+      { key: `A`, pts: 0, text: `Inadequate and compelled to enter the same race so I am not left behind.` },
+      { key: `B`, pts: 1, text: `Unsettled—even when I know comparisons are hollow, they still sting.` },
+      { key: `C`, pts: 2, text: `Briefly observant, then grounded back in my own path.` },
+      { key: `D`, pts: 3, text: `Steady—someone else's timeline neither diminishes nor dictates mine.` }
+    ]
+  },
+  {
+    id: `q9`,
+    dim: `agency`,
+    dimLabel: `Living Agency`,
+    prompt: `In ordinary hours—how you spend attention, money, and evenings—what does "freedom" look like for you?`,
+    options: [
+      { key: `A`, pts: 0, text: `Mostly reacting to algorithms, cravings, fatigue, and social expectations.` },
+      { key: `B`, pts: 1, text: `Doing whatever feels effortless right now, even if I regret it tomorrow.` },
+      { key: `C`, pts: 2, text: `Catching automatic impulses earlier and redirecting my time intentionally.` },
+      { key: `D`, pts: 3, text: `Conscious autonomy—my energy flows toward what I genuinely value.` }
+    ]
+  },
+  {
+    id: `q10`,
+    dim: `agency`,
+    dimLabel: `Living Agency`,
+    prompt: `If sunk costs and outside opinions disappeared today, would you rewrite how you are living?`,
+    options: [
+      { key: `A`, pts: 0, text: `Yes, drastically—yet I feel trapped inside my current story and dare not shift.` },
+      { key: `B`, pts: 1, text: `I crave a new chapter, yet I keep postponing the first honest decision.` },
+      { key: `C`, pts: 2, text: `I have already started dropping false scripts and rewriting parts of my life.` },
+      { key: `D`, pts: 3, text: `I am actively authoring my own story—ready to unlearn whenever truth asks.` }
+    ]
+  }
+];
+
+const TIERS = [
+  {
+    id: `tier1`,
+    name: `The Borrowed Script`,
+    badge: `Tier 01 · 0–7 Points`,
+    min: 0,
+    max: 7,
+    pctRange: `0–25%`,
+    pattern: `Conditioned & Fear-Guided`,
+    summary: `Much of your energy is spent protecting comfort, seeking approval, and avoiding friction. Before chasing new goals, examine the invisible fears and emotional habits holding the steering wheel.`,
+    bookIds: [`dar`, `bhavnayein`]
+  },
+  {
+    id: `tier2`,
+    name: `The Restless Awakening`,
+    badge: `Tier 02 · 8–15 Points`,
+    min: 8,
+    max: 15,
+    pctRange: `26–52%`,
+    pattern: `Caught Between Habit & Inquiry`,
+    summary: `You already sense that borrowed scripts feel hollow, yet mental restlessness, comparison, and inner conflict pull you back. Your next breakthrough comes from understanding the mind and purposeful struggle.`,
+    bookIds: [`man`, `sangharsh`]
+  },
+  {
+    id: `tier3`,
+    name: `The Threshold of Agency`,
+    badge: `Tier 03 · 16–23 Points`,
+    min: 16,
+    max: 23,
+    pctRange: `53–78%`,
+    pattern: `Outgrowing Passive Conditioning`,
+    summary: `You show real courage and emotional steadiness in key areas, though pockets of subtle conformity remain. You are ready for deeper inner freedom and to consciously write a new life narrative.`,
+    bookIds: [`azadi2`, `kahani`]
+  },
+  {
+    id: `tier4`,
+    name: `The Unborrowed Life`,
+    badge: `Tier 04 · 24–30 Points`,
+    min: 24,
+    max: 30,
+    pctRange: `79–100%`,
+    pattern: `Clarity-Led Autonomy`,
+    summary: `You distinguish conviction from impulse, solitude from loneliness, and meaningful effort from egoic struggle. Stay alert to subtle pride or complacency so clarity keeps renewing itself.`,
+    bookIds: [`azadi2`, `kahani`]
+  }
+];
+
+const BOOKS = [
+  {
+    id: `dar`,
+    title: `Dar`,
+    subtitle: `Fear · National Bestseller`,
+    category: `fear-emotion`,
+    dimLabel: `Fear & Conformity`,
+    tierLabel: `Essential for Tier 01 (0–7)`,
+    catalogNote: `Catalog note: 78 reader ratings · Paperback, eBook & Audiobook editions (₹51 onwards)`,
+    pitch: `Unmasks the anatomy of fear—showing how fear of loss, rejection, and uncertainty quietly disguises itself as "practicality" and steals independent action.`,
+    inquiry: `Which decision in your life right now is actually fear wearing the mask of caution?`,
+    bestFor: `Readers who hold back honest choices to keep peace or avoid judgment.`
+  },
+  {
+    id: `bhavnayein`,
+    title: `Bhavnayein`,
+    subtitle: `Emotions · Inner Conditioning`,
+    category: `fear-emotion`,
+    dimLabel: `Emotional Clarity`,
+    tierLabel: `Essential for Tier 01 (0–7)`,
+    catalogNote: `Available in Paperback, eBook & Audiobook formats`,
+    pitch: `Separates genuine feeling from conditioned emotional reactions—helping readers stop mistaking attachment, hurt, and validation-seeking for love or depth.`,
+    inquiry: `Are you experiencing an authentic emotion, or replaying an old script of dependency?`,
+    bestFor: `Readers whose daily peace rises and falls with others' reactions and approval.`
+  },
+  {
+    id: `man`,
+    title: `Man`,
+    subtitle: `Mind · Anatomy of Restlessness`,
+    category: `mind-struggle`,
+    dimLabel: `Mind & Struggle`,
+    tierLabel: `Essential for Tier 02 (8–15)`,
+    catalogNote: `Core self-inquiry companion on attention and mental noise`,
+    pitch: `Looks directly into why the mind manufactures endless distraction, comparison, and noise—and why observing the mind's machinery dissolves half its compulsion.`,
+    inquiry: `Who is watching the mind's restlessness—and why do you obey every thought that knocks?`,
+    bestFor: `Overthinkers, chronic comparers, and anyone uncomfortable sitting in quiet solitude.`
+  },
+  {
+    id: `sangharsh`,
+    title: `Sangharsh`,
+    subtitle: `Struggle · National Bestseller`,
+    category: `mind-struggle`,
+    dimLabel: `Mind & Struggle`,
+    tierLabel: `Essential for Tier 02 (8–15)`,
+    catalogNote: `Catalog note: 205 reader ratings · Paperback, eBook & Audiobook editions (₹51 onwards)`,
+    pitch: `Draws a razor-sharp line between aimless egoic hustle and worthy struggle—showing how clarity transforms hardship from bitter friction into steady strength.`,
+    inquiry: `Is your current struggle freeing you—or merely proving yourself to an imaginary crowd?`,
+    bestFor: `Readers experiencing burnout, career friction, or conflict between comfort and purpose.`
+  },
+  {
+    id: `azadi2`,
+    title: `Azadi 2.0`,
+    subtitle: `Freedom 2.0 · Beyond External Independence`,
+    category: `freedom-agency`,
+    dimLabel: `Living Agency`,
+    tierLabel: `Essential for Tiers 03 & 04 (16–30)`,
+    catalogNote: `Flagship inquiry into psychological freedom`,
+    pitch: `Challenges the common confusion between "doing whatever I feel like" and true freedom—redefining liberty as freedom from unconscious impulse, trend-chasing, and inner bondage.`,
+    inquiry: `If nobody were watching and every impulse were permitted, would your choices truly be free?`,
+    bestFor: `Independent thinkers ready to move beyond surface rebellion into real self-mastery.`
+  },
+  {
+    id: `kahani`,
+    title: `Likhni Hai Nai Kahani?`,
+    subtitle: `Write a New Story? · Conscious Authorship`,
+    category: `freedom-agency`,
+    dimLabel: `Living Agency`,
+    tierLabel: `Essential for Tiers 03 & 04 (16–30)`,
+    catalogNote: `Action-oriented guide to breaking inherited life scripts`,
+    pitch: `An invitation to step out of stale roles, sunk costs, and borrowed timelines—and begin living with the courage required to author an unborrowed life.`,
+    inquiry: `If your life story ended tomorrow on its current trajectory, who actually wrote the chapters?`,
+    bestFor: `Readers standing at a crossroads who are ready to leave behind a scripted routine.`
+  }
+];
+
+const PRESETS = {
+  fearBound: { q1: 0, q2: 0, q3: 1, q4: 0, q5: 1, q6: 1, q7: 0, q8: 1, q9: 0, q10: 1 },
+  restless: { q1: 1, q2: 1, q3: 2, q4: 1, q5: 1, q6: 1, q7: 2, q8: 1, q9: 2, q10: 1 },
+  threshold: { q1: 2, q2: 2, q3: 2, q4: 2, q5: 2, q6: 2, q7: 2, q8: 2, q9: 2, q10: 2 },
+  unborrowed: { q1: 3, q2: 3, q3: 3, q4: 2, q5: 3, q6: 3, q7: 3, q8: 2, q9: 2, q10: 3 }
+};
+
+let appState = {
+  answers: {},
+  shortlist: [],
+  activeFilter: `all`
+};
+
+function getBookCoverSvg(bookId) {
+  if (bookId === `dar`) {
+    return `<svg class="book-cover-svg" viewBox="0 0 112 150" aria-hidden="true">
+      <rect x="0" y="0" width="112" height="150" fill="var(--background)"/>
+      <rect x="0" y="0" width="112" height="26" fill="var(--primary)"/>
+      <polygon points="56,40 96,112 16,112" fill="var(--secondary)" stroke="var(--outline)" stroke-width="3"/>
+      <rect x="48" y="68" width="16" height="24" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+      <rect x="16" y="124" width="80" height="10" fill="var(--primary)"/>
+    </svg>`;
+  }
+  if (bookId === `bhavnayein`) {
+    return `<svg class="book-cover-svg" viewBox="0 0 112 150" aria-hidden="true">
+      <rect x="0" y="0" width="112" height="150" fill="var(--surface-container-low)"/>
+      <circle cx="56" cy="72" r="40" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3"/>
+      <circle cx="56" cy="72" r="24" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+      <circle cx="56" cy="72" r="9" fill="var(--primary)"/>
+      <line x1="12" y1="128" x2="100" y2="128" stroke="var(--outline)" stroke-width="4"/>
+    </svg>`;
+  }
+  if (bookId === `man`) {
+    return `<svg class="book-cover-svg" viewBox="0 0 112 150" aria-hidden="true">
+      <rect x="0" y="0" width="112" height="150" fill="var(--background)"/>
+      <rect x="14" y="18" width="84" height="84" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+      <rect x="28" y="32" width="56" height="56" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+      <rect x="44" y="48" width="24" height="24" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+      <rect x="14" y="114" width="38" height="18" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+      <rect x="60" y="114" width="38" height="18" fill="var(--primary)"/>
+    </svg>`;
+  }
+  if (bookId === `sangharsh`) {
+    return `<svg class="book-cover-svg" viewBox="0 0 112 150" aria-hidden="true">
+      <rect x="0" y="0" width="112" height="150" fill="var(--surface-container)"/>
+      <polygon points="10,126 102,24 102,52 10,146" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+      <polygon points="10,84 74,14 102,14 10,112" fill="var(--primary)"/>
+      <rect x="64" y="96" width="32" height="32" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+    </svg>`;
+  }
+  if (bookId === `azadi2`) {
+    return `<svg class="book-cover-svg" viewBox="0 0 112 150" aria-hidden="true">
+      <rect x="0" y="0" width="112" height="150" fill="var(--tertiary)"/>
+      <rect x="16" y="20" width="44" height="110" fill="var(--background)" stroke="var(--outline)" stroke-width="3"/>
+      <circle cx="76" cy="54" r="22" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+      <rect x="52" y="92" width="46" height="14" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+    </svg>`;
+  }
+  return `<svg class="book-cover-svg" viewBox="0 0 112 150" aria-hidden="true">
+    <rect x="0" y="0" width="112" height="150" fill="var(--primary-container)"/>
+    <rect x="14" y="16" width="84" height="118" fill="var(--background)" stroke="var(--outline)" stroke-width="3"/>
+    <line x1="26" y1="42" x2="86" y2="42" stroke="var(--outline)" stroke-width="3"/>
+    <line x1="26" y1="60" x2="86" y2="60" stroke="var(--outline)" stroke-width="3"/>
+    <line x1="26" y1="78" x2="64" y2="78" stroke="var(--outline)" stroke-width="3"/>
+    <polygon points="26,118 86,88 86,118" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+  </svg>`;
+}
+
+function computeAssessment() {
+  const answeredIds = Object.keys(appState.answers);
+  const answeredCount = answeredIds.length;
+  let totalScore = 0;
+
+  const dimScores = {};
+  DIMENSIONS.forEach(function (d) {
+    dimScores[d.id] = { earned: 0, possibleAnswered: 0, maxPoints: d.maxPoints };
+  });
+
+  QUESTIONS.forEach(function (q) {
+    if (Object.prototype.hasOwnProperty.call(appState.answers, q.id)) {
+      const val = Number(appState.answers[q.id]);
+      totalScore += val;
+      dimScores[q.dim].earned += val;
+      dimScores[q.dim].possibleAnswered += 3;
+    }
+  });
+
+  const indexPct = Math.round((totalScore / 30) * 100);
+  let currentTier = null;
+  if (answeredCount > 0) {
+    currentTier = TIERS.find(function (t) {
+      return totalScore >= t.min && totalScore <= t.max;
+    }) || TIERS[0];
+  }
+
+  let blindSpotDim = null;
+  let lowestRatio = 2;
+  DIMENSIONS.forEach(function (d) {
+    const info = dimScores[d.id];
+    if (info.possibleAnswered > 0) {
+      const ratio = info.earned / info.possibleAnswered;
+      if (ratio < lowestRatio) {
+        lowestRatio = ratio;
+        blindSpotDim = d;
+      }
+    }
+  });
+
+  let blindSpotBookId = blindSpotDim ? blindSpotDim.bookId : null;
+  if (blindSpotDim && blindSpotDim.id === `mind`) {
+    const q7 = Object.prototype.hasOwnProperty.call(appState.answers, `q7`) ? Number(appState.answers.q7) : 3;
+    const q6 = Object.prototype.hasOwnProperty.call(appState.answers, `q6`) ? Number(appState.answers.q6) : 3;
+    blindSpotBookId = q7 <= q6 ? `sangharsh` : `man`;
+  }
+  if (blindSpotDim && blindSpotDim.id === `agency`) {
+    const q10 = Object.prototype.hasOwnProperty.call(appState.answers, `q10`) ? Number(appState.answers.q10) : 3;
+    const q9 = Object.prototype.hasOwnProperty.call(appState.answers, `q9`) ? Number(appState.answers.q9) : 3;
+    blindSpotBookId = q10 <= q9 ? `kahani` : `azadi2`;
+  }
+
+  const recommendedIds = [];
+  if (currentTier) {
+    if (blindSpotBookId) recommendedIds.push(blindSpotBookId);
+    currentTier.bookIds.forEach(function (bid) {
+      if (recommendedIds.indexOf(bid) === -1) recommendedIds.push(bid);
+    });
+  }
+
+  return {
+    answeredCount: answeredCount,
+    totalScore: totalScore,
+    indexPct: indexPct,
+    currentTier: currentTier,
+    dimScores: dimScores,
+    blindSpotDim: blindSpotDim,
+    blindSpotBookId: blindSpotBookId,
+    recommendedIds: recommendedIds
+  };
+}
+
+function renderQuestions() {
+  const container = document.getElementById(`questions-container`);
+  if (!container) return;
+
+  container.innerHTML = QUESTIONS.map(function (q, idx) {
+    const hasAns = Object.prototype.hasOwnProperty.call(appState.answers, q.id);
+    const chosenVal = hasAns ? Number(appState.answers[q.id]) : -1;
+
+    const optionsHtml = q.options.map(function (opt) {
+      const isChecked = chosenVal === opt.pts;
+      return `<button type="button"
+        class="option-btn"
+        role="radio"
+        aria-checked="${isChecked ? `true` : `false`}"
+        onclick="selectAnswer('${q.id}', ${opt.pts})">
+        <span class="option-key">${opt.key}</span>
+        <span>${opt.text}</span>
+        <span class="option-pts">${opt.pts} pts</span>
+      </button>`;
+    }).join(``);
+
+    return `<article class="question-card ${hasAns ? `is-answered` : ``}" id="card-${q.id}">
+      <div class="q-header">
+        <span class="q-num-badge">Question ${idx + 1} of 10</span>
+        <span class="q-dim-tag">${q.dimLabel}</span>
+      </div>
+      <h3 class="q-prompt">${q.prompt}</h3>
+      <div class="options-grid" role="radiogroup" aria-label="Question ${idx + 1} options">
+        ${optionsHtml}
+      </div>
+    </article>`;
+  }).join(``);
+}
+
+function renderScoreboard(stats) {
+  const progLabel = document.getElementById(`progress-label`);
+  const progPct = document.getElementById(`progress-pct`);
+  const progFill = document.getElementById(`progress-fill`);
+  if (progLabel) progLabel.textContent = `${stats.answeredCount} of 10 Questions Answered`;
+  if (progPct) progPct.textContent = `${stats.answeredCount * 10}% Complete`;
+  if (progFill) progFill.style.width = `${stats.answeredCount * 10}%`;
+
+  const scoreDisp = document.getElementById(`score-display`);
+  const idxDisp = document.getElementById(`index-display`);
+  const tierCallout = document.getElementById(`tier-callout`);
+  const tierBadge = document.getElementById(`tier-badge`);
+  const tierName = document.getElementById(`tier-name`);
+  const tierSummary = document.getElementById(`tier-summary`);
+
+  if (stats.answeredCount === 0) {
+    if (scoreDisp) scoreDisp.innerHTML = `— <span class="score-denom">/ 30</span>`;
+    if (idxDisp) idxDisp.textContent = `—%`;
+    if (tierCallout) tierCallout.classList.add(`is-empty`);
+    if (tierBadge) tierBadge.textContent = `Awaiting Responses`;
+    if (tierName) tierName.textContent = `Answer the 10 questions to reveal your tier`;
+    if (tierSummary) {
+      tierSummary.textContent = `Your answers map across Fear & Conformity, Emotional Clarity, Mind & Struggle, and Living Agency—or click any Quick Preview button above to see how scoring works.`;
+    }
+  } else {
+    if (scoreDisp) scoreDisp.innerHTML = `${stats.totalScore} <span class="score-denom">/ 30</span>`;
+    if (idxDisp) idxDisp.textContent = `${stats.indexPct}%`;
+    if (tierCallout) tierCallout.classList.remove(`is-empty`);
+    if (tierBadge) {
+      tierBadge.textContent = stats.answeredCount < 10
+        ? `${stats.currentTier.badge} · Provisional (${stats.answeredCount}/10)`
+        : stats.currentTier.badge;
+    }
+    if (tierName) tierName.textContent = `${stats.currentTier.name} — ${stats.currentTier.pattern}`;
+    if (tierSummary) tierSummary.textContent = stats.currentTier.summary;
+  }
+
+  const chartEl = document.getElementById(`dimension-chart`);
+  if (chartEl) {
+    chartEl.innerHTML = DIMENSIONS.map(function (d) {
+      const info = stats.dimScores[d.id];
+      const pct = info.maxPoints > 0 ? Math.round((info.earned / info.maxPoints) * 100) : 0;
+      const isLowest = stats.blindSpotDim && stats.blindSpotDim.id === d.id && stats.answeredCount >= 4;
+      return `<div class="dim-row">
+        <div class="dim-row-head">
+          <span>${d.label}${isLowest ? ` · Blind Spot` : ``}</span>
+          <span>${info.earned} / ${info.maxPoints} pts</span>
+        </div>
+        <div class="dim-track">
+          <div class="dim-bar ${d.seriesClass}" style="width: ${pct}%;"></div>
+        </div>
+      </div>`;
+    }).join(``);
+  }
+
+  const blindNote = document.getElementById(`blindspot-note`);
+  if (blindNote) {
+    if (stats.answeredCount < 4) {
+      blindNote.textContent = `Complete at least 4 questions to spotlight your primary growth blind spot.`;
+    } else if (stats.blindSpotDim) {
+      const targetBook = BOOKS.find(function (b) { return b.id === stats.blindSpotBookId; });
+      blindNote.innerHTML = `<strong>Primary Blind Spot:</strong> ${stats.blindSpotDim.label}. Starting with <strong>${targetBook ? targetBook.title : ``}</strong> addresses this area most directly.`;
+    }
+  }
+
+  const recsHeading = document.getElementById(`recs-heading`);
+  const recsIntro = document.getElementById(`recs-intro`);
+  const recsList = document.getElementById(`recs-summary-list`);
+  if (stats.answeredCount === 0) {
+    if (recsHeading) recsHeading.textContent = `Your Reading Path Awaits`;
+    if (recsIntro) recsIntro.textContent = `Once your responses are recorded, your primary blind-spot title and tier-matched books appear here.`;
+    if (recsList) recsList.innerHTML = ``;
+  } else {
+    if (recsHeading) recsHeading.textContent = `Matched Books for ${stats.currentTier.name}`;
+    if (recsIntro) recsIntro.textContent = `Pick up these titles at the stall based on your ${stats.totalScore}/30 score and dimension profile:`;
+    if (recsList) {
+      recsList.innerHTML = stats.recommendedIds.map(function (bid, i) {
+        const book = BOOKS.find(function (b) { return b.id === bid; });
+        if (!book) return ``;
+        const reason = i === 0 && bid === stats.blindSpotBookId
+          ? `Blind-spot priority (${stats.blindSpotDim.label})`
+          : `Core match for ${stats.currentTier.name}`;
+        return `<div class="rec-mini-card">
+          <div>
+            <div class="rec-mini-title">${book.title} <span style="font-weight:400; font-size:0.85rem;">(${book.subtitle.split(`·`)[0].trim()})</span></div>
+            <div class="rec-mini-reason">${reason}</div>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="toggleShortlist('${book.id}')">
+            ${appState.shortlist.indexOf(book.id) !== -1 ? `Saved` : `+ Pick`}
+          </button>
+        </div>`;
+      }).join(``);
+    }
+  }
+}
+
+function renderTiers(stats) {
+  const activeTierId = stats.currentTier ? stats.currentTier.id : null;
+  const grid = document.getElementById(`tiers-cards-grid`);
+  if (grid) {
+    grid.innerHTML = TIERS.map(function (t) {
+      const isCurrent = t.id === activeTierId;
+      const bookNames = t.bookIds.map(function (bid) {
+        const b = BOOKS.find(function (item) { return item.id === bid; });
+        return b ? b.title : bid;
+      }).join(` + `);
+
+      return `<article class="tier-card ${isCurrent ? `is-current-tier` : ``}">
+        <span class="tier-range-tag">${t.badge} (${t.pctRange})</span>
+        <h3>${t.name}</h3>
+        <div class="figure-label">${t.pattern}</div>
+        <p style="margin: 0; font-size: 0.9375rem;">${t.summary}</p>
+        <div class="tier-books-line">
+          <strong>Recommended Pair:</strong> ${bookNames}
+        </div>
+      </article>`;
+    }).join(``);
+  }
+
+  const tbody = document.getElementById(`tiers-table-body`);
+  if (tbody) {
+    tbody.innerHTML = TIERS.map(function (t) {
+      const isCurrent = t.id === activeTierId;
+      const bookNames = t.bookIds.map(function (bid) {
+        const b = BOOKS.find(function (item) { return item.id === bid; });
+        return b ? b.title : bid;
+      }).join(`, `);
+      return `<tr class="${isCurrent ? `is-active-row` : ``}">
+        <td><strong>${t.name}</strong>${isCurrent ? ` (Your Tier)` : ``}</td>
+        <td class="num-col">${t.min}–${t.max} / 30</td>
+        <td class="num-col">${t.pctRange}</td>
+        <td>${t.pattern}</td>
+        <td>${bookNames}</td>
+      </tr>`;
+    }).join(``);
+  }
+}
+
+function renderBooks(stats) {
+  const grid = document.getElementById(`books-grid`);
+  if (!grid) return;
+
+  const shortlistCountEl = document.getElementById(`shortlist-count`);
+  if (shortlistCountEl) shortlistCountEl.textContent = String(appState.shortlist.length);
+
+  const filtered = BOOKS.filter(function (b) {
+    if (appState.activeFilter === `all`) return true;
+    if (appState.activeFilter === `recommended`) return stats.recommendedIds.indexOf(b.id) !== -1;
+    if (appState.activeFilter === `shortlist`) return appState.shortlist.indexOf(b.id) !== -1;
+    return b.category === appState.activeFilter;
+  });
+
+  if (filtered.length === 0) {
+    const emptyMsg = appState.activeFilter === `recommended`
+      ? `Answer at least one question above to highlight books matched to your score.`
+      : `Your stall pick list is empty—switch to "All 6 Books" to add titles.`;
+    grid.innerHTML = `<div class="block" style="grid-column: 1 / -1;">
+      <p style="margin: 0 0 var(--space-md);">${emptyMsg}</p>
+      <button type="button" class="btn btn-primary btn-sm" onclick="setBookFilter('all')">Show All 6 Books</button>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(function (b) {
+    const isRec = stats.recommendedIds.indexOf(b.id) !== -1;
+    const isBlindSpot = stats.blindSpotBookId === b.id && stats.answeredCount >= 4;
+    const isSaved = appState.shortlist.indexOf(b.id) !== -1;
+
+    return `<div class="book-wrapper" id="book-${b.id}">
+      <article class="book-card ${isRec ? `is-recommended` : ``}">
+        <div class="book-inner">
+          ${getBookCoverSvg(b.id)}
+          <div>
+            <div class="book-tags" style="margin-bottom: var(--space-xs);">
+              <span class="tag tag-black">${b.dimLabel}</span>
+              ${isBlindSpot ? `<span class="tag tag-blue">Blind-Spot Priority</span>` : ``}
+              ${isRec && !isBlindSpot ? `<span class="tag tag-blue">Tier Match</span>` : ``}
+            </div>
+            <h3 class="book-title">${b.title}</h3>
+            <div class="book-subtitle">${b.subtitle}</div>
+            <p style="margin: var(--space-sm) 0 0; font-size: 0.9375rem;">${b.pitch}</p>
+          </div>
+        </div>
+
+        <div class="book-inquiry">
+          <strong>Key Question:</strong> ${b.inquiry}
+        </div>
+
+        <div style="font-size: 0.875rem;">
+          <strong>Best for:</strong> ${b.bestFor}<br>
+          <span style="color: ${isRec ? `var(--on-primary-container)` : `var(--on-surface-variant)`}; font-size: 0.8125rem;">${b.catalogNote}</span>
+        </div>
+
+        <div class="book-footer">
+          <span class="figure-label">${b.tierLabel}</span>
+          <button type="button" class="btn btn-sm ${isSaved ? `btn-blue` : ``}" onclick="toggleShortlist('${b.id}')">
+            ${isSaved ? `In Stall Pick List ✓` : `Add to Pick List`}
+          </button>
+        </div>
+      </article>
+    </div>`;
+  }).join(``);
+}
+
+function renderShortlist() {
+  const emptyEl = document.getElementById(`shortlist-empty-msg`);
+  const listEl = document.getElementById(`shortlist-items`);
+  if (!listEl || !emptyEl) return;
+
+  if (appState.shortlist.length === 0) {
+    emptyEl.style.display = `block`;
+    listEl.innerHTML = ``;
+    return;
+  }
+
+  emptyEl.style.display = `none`;
+  listEl.innerHTML = appState.shortlist.map(function (bid) {
+    const b = BOOKS.find(function (item) { return item.id === bid; });
+    if (!b) return ``;
+    return `<li>
+      <strong>${b.title}</strong> (${b.subtitle.split(`·`)[0].trim()}) —
+      <button type="button" class="bauhaus-link" onclick="toggleShortlist('${b.id}')">Remove</button>
+    </li>`;
+  }).join(``);
+}
+
+function renderAll() {
+  const stats = computeAssessment();
+  renderQuestions();
+  renderScoreboard(stats);
+  renderTiers(stats);
+  renderBooks(stats);
+  renderShortlist();
+}
+
+async function persistState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    try {
+      await window.notebookAppApi.setAppState({
+        answers: appState.answers,
+        shortlist: appState.shortlist,
+        activeFilter: appState.activeFilter
+      });
+    } catch (err) {
+      // Ignore persistence errors in standalone preview
+    }
+  }
+}
+
+function disarmResetButton() {
+  const resetBtn = document.getElementById(`btn-reset-quiz`);
+  if (resetBtn) {
+    resetBtn.dataset.armed = `false`;
+    resetBtn.classList.remove(`is-armed`);
+    resetBtn.textContent = `Reset All`;
+  }
+}
+
+function selectAnswer(questionId, pts) {
+  disarmResetButton();
+  appState.answers[questionId] = pts;
+  renderAll();
+  persistState();
+}
+
+function applyPreset(presetKey) {
+  const preset = PRESETS[presetKey];
+  if (!preset) return;
+  disarmResetButton();
+  appState.answers = Object.assign({}, preset);
+  renderAll();
+  persistState();
+}
+
+function handleResetQuiz(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.classList.add(`is-armed`);
+    btn.textContent = `Click Again to Reset`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.classList.remove(`is-armed`);
+  btn.textContent = `Reset All`;
+  appState.answers = {};
+  renderAll();
+  persistState();
+}
+
+function setBookFilter(filterKey, btnEl) {
+  appState.activeFilter = filterKey;
+  const allBtns = document.querySelectorAll(`.filter-row [data-filter]`);
+  allBtns.forEach(function (b) {
+    b.classList.remove(`is-active`);
+  });
+  if (btnEl) {
+    btnEl.classList.add(`is-active`);
+  } else {
+    const targetBtn = document.querySelector(`.filter-row [data-filter="${filterKey}"]`);
+    if (targetBtn) targetBtn.classList.add(`is-active`);
+  }
+  renderAll();
+  persistState();
+}
+
+function filterBooksToRecommended() {
+  setBookFilter(`recommended`);
+  const section = document.getElementById(`books-section`);
+  if (section) section.scrollIntoView({ behavior: `smooth` });
+}
+
+function scrollToTiers() {
+  const section = document.getElementById(`tiers-section`);
+  if (section) section.scrollIntoView({ behavior: `smooth` });
+}
+
+function toggleShortlist(bookId) {
+  const idx = appState.shortlist.indexOf(bookId);
+  if (idx === -1) {
+    appState.shortlist.push(bookId);
+  } else {
+    appState.shortlist.splice(idx, 1);
+  }
+  renderAll();
+  persistState();
+}
+
+function clearShortlist() {
+  appState.shortlist = [];
+  renderAll();
+  persistState();
+}
+
+function downloadResultCard() {
+  const stats = computeAssessment();
+  const lines = [
+    `AZADI QUOTIENT — BOOKSTALL SELF-ASSESSMENT SUMMARY`,
+    `===================================================`,
+    `Questions Answered: ${stats.answeredCount} / 10`,
+    `Raw Score: ${stats.answeredCount > 0 ? stats.totalScore : 0} / 30 (${stats.indexPct}%)`,
+    `Tier: ${stats.currentTier ? `${stats.currentTier.name} (${stats.currentTier.pattern})` : `Not yet completed`}`,
+    ``,
+    `DIMENSION BREAKDOWN:`
+  ];
+  DIMENSIONS.forEach(function (d) {
+    const info = stats.dimScores[d.id];
+    lines.push(`- ${d.label}: ${info.earned} / ${info.maxPoints}`);
+  });
+  lines.push(``);
+  lines.push(`RECOMMENDED BOOKS FOR YOUR SCORE:`);
+  if (stats.recommendedIds.length === 0) {
+    lines.push(`- Complete the assessment to generate tailored recommendations.`);
+  } else {
+    stats.recommendedIds.forEach(function (bid) {
+      const b = BOOKS.find(function (item) { return item.id === bid; });
+      if (b) lines.push(`- ${b.title} (${b.subtitle})`);
+    });
+  }
+  lines.push(``);
+  lines.push(`YOUR BOOKSTALL PICK LIST:`);
+  if (appState.shortlist.length === 0) {
+    lines.push(`- No titles saved yet.`);
+  } else {
+    appState.shortlist.forEach(function (bid) {
+      const b = BOOKS.find(function (item) { return item.id === bid; });
+      if (b) lines.push(`- ${b.title} (${b.subtitle})`);
+    });
+  }
+
+  const content = lines.join(`\n`);
+  const statusEl = document.getElementById(`export-status`);
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: content,
+      contentType: `text/plain`,
+      encoding: `UTF-8`,
+      filename: `azadi-quotient-bookstall-summary.txt`
+    });
+    if (statusEl) statusEl.textContent = `Summary downloaded as azadi-quotient-bookstall-summary.txt`;
+  } else {
+    const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement(`a`);
+    link.href = url;
+    link.download = `azadi-quotient-bookstall-summary.txt`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    if (statusEl) statusEl.textContent = `Summary downloaded as azadi-quotient-bookstall-summary.txt`;
+  }
+}
+
+async function initApp() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        if (saved.answers && typeof saved.answers === `object`) {
+          appState.answers = saved.answers;
+        }
+        if (Array.isArray(saved.shortlist)) {
+          appState.shortlist = saved.shortlist;
+        }
+        if (typeof saved.activeFilter === `string`) {
+          appState.activeFilter = saved.activeFilter;
+        }
+      }
+    } catch (err) {
+      // Fallback to clean initial state
+    }
+  }
+
+  const filterBtn = document.querySelector(`.filter-row [data-filter="${appState.activeFilter}"]`);
+  if (filterBtn) {
+    document.querySelectorAll(`.filter-row [data-filter]`).forEach(function (b) {
+      b.classList.remove(`is-active`);
+    });
+    filterBtn.classList.add(`is-active`);
+  }
+
+  renderAll();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, function () {
+  initApp();
+});
+</script>
+</body>
+</html>
