@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Azadi Quotient Self-Assessment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sticker style tokens */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #ece2f8;
+      --tertiary: #0096cc;
+      --tertiary-container: #dff4fc;
+      --tangerine: #d96a00;
+      --tangerine-container: #ffefe0;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fde8e8;
+
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', sans-serif;
+
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-tangerine: 0 4px 16px rgb(217 106 0 / 0.18);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* 2. Shared semantic & scale tokens */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --focus: #c2207f;
+
+      /* Type scale (Focused Tool + expressive display kick) */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.96875rem, 0.93rem + 0.15vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Typography */
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    .kicker--bubblegum {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .kicker--grape {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .kicker--sky {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+
+    .kicker--tangerine {
+      background: var(--tangerine-container);
+      color: var(--on-surface);
+    }
+
+    .kicker--positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* Sticker Cards */
+    .sticker-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      transition: transform var(--dur-long) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .sticker-card--lg {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+    .sticker-card--sky { box-shadow: var(--shadow-sky); }
+    .sticker-card--grape { box-shadow: var(--shadow-grape); }
+    .sticker-card--tangerine { box-shadow: var(--shadow-tangerine); }
+
+    /* Hero / Streamlined Intro */
+    .hero-panel {
+      display: grid;
+      gap: var(--space-lg);
+      position: relative;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .hero-lead {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+      max-width: 60ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .hero-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .dot-mark {
+      width: 0.625rem;
+      height: 0.625rem;
+      border-radius: var(--rounded-full);
+      flex-shrink: 0;
+    }
+    .dot-mark--pink { background: var(--primary); }
+    .dot-mark--grape { background: var(--secondary); }
+    .dot-mark--sky { background: var(--tertiary); }
+    .dot-mark--tangerine { background: var(--tangerine); }
+
+    /* Buttons (Sticker pills) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      box-shadow: var(--shadow-grape-deep);
+    }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      box-shadow: none;
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding-inline: var(--space-md);
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-armed {
+      background: var(--error);
+      color: var(--on-error);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Assessment Stage */
+    .assessment-stage {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .progress-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .progress-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Lollipop / Pill Progress Track (GPU scaleX animation) */
+    .progress-track {
+      position: relative;
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform var(--dur-long) var(--ease-bounce);
+    }
+
+    /* 10 Stepper Pills */
+    .step-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .step-pill {
+      min-width: 44px;
+      height: 44px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .step-pill:hover { transform: var(--pop-scale); }
+    .step-pill.is-answered {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .step-pill.is-current {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Question Card */
+    .question-card {
+      display: grid;
+      gap: var(--space-lg);
+      transition: transform var(--dur-short) var(--ease-out),
+                  opacity var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .question-card.is-entering {
+      animation: cardPopIn var(--dur-long) var(--ease-bounce);
+    }
+    @keyframes cardPopIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .question-title {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 56px;
+      text-align: left;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 2px solid transparent;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 500;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .option-btn:hover {
+      transform: translateY(-2px);
+      background: var(--surface-container-high);
+      box-shadow: var(--shadow-sky);
+    }
+    .option-btn:active {
+      transform: scale(0.985);
+    }
+    .option-btn.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--shadow-pink);
+      font-weight: 700;
+    }
+
+    .option-key {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 0.875rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-btn.is-selected .option-key {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .option-check {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.6);
+      background: var(--primary);
+      color: var(--on-primary);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  opacity var(--dur-micro) var(--ease-out);
+    }
+    .option-btn.is-selected .option-check {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .question-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      min-height: 44px;
+      border: none;
+      cursor: pointer;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .toggle-pill:hover { background: var(--surface-container-high); }
+    .toggle-dot {
+      width: 34px;
+      height: 20px;
+      border-radius: var(--rounded-full);
+      background: var(--outline-variant);
+      position: relative;
+      transition: background-color var(--dur-short) var(--ease-in-out);
+    }
+    .toggle-dot::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 14px;
+      height: 14px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .toggle-pill[aria-pressed="true"] .toggle-dot {
+      background: var(--primary);
+    }
+    .toggle-pill[aria-pressed="true"] .toggle-dot::after {
+      transform: translateX(14px);
+    }
+
+    .inline-notice {
+      background: var(--warning-container);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .inline-notice.is-visible { display: flex; }
+
+    /* Results Stage */
+    .results-stage {
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .is-hidden { display: none !important; }
+
+    .result-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .result-summary {
+      display: grid;
+      gap: var(--space-md);
+      justify-items: start;
+    }
+
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .tier-badge--t1 { background: var(--primary-container); color: var(--on-primary-container); }
+    .tier-badge--t2 { background: var(--secondary-container); color: var(--secondary); }
+    .tier-badge--t3 { background: var(--tertiary-container); color: var(--on-surface); }
+    .tier-badge--t4 { background: var(--positive-container); color: var(--positive); }
+
+    .score-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: start;
+    }
+    .score-number-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .score-big {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(3rem, 2.2rem + 2.5vw, 4.25rem);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .score-raw {
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Dimension Lollipop Bars */
+    .dimensions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .dimension-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .dimension-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 700;
+    }
+    .dimension-pct {
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .lollipop-track {
+      position: relative;
+      height: 12px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .lollipop-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: var(--rounded-full);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform var(--dur-long) var(--ease-bounce);
+    }
+    .lollipop-fill--pink { background: var(--data-1); }
+    .lollipop-fill--grape { background: var(--data-2); }
+    .lollipop-fill--sky { background: var(--data-3); }
+    .lollipop-fill--tangerine { background: var(--data-4); }
+
+    /* Book Recommendation Grid */
+    .section-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .book-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+      box-shadow: var(--shadow-pink);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .book-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .book-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .book-card:hover { transform: var(--lift); }
+
+    .book-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .shackle-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .shackle-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin-bottom: 2px;
+    }
+
+    /* All Tiers & 9-Book Map Explorer */
+    .tier-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .tier-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .tier-tab:hover { transform: var(--pop-scale); }
+    .tier-tab.is-active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .copy-feedback {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--positive);
+      opacity: 0;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .copy-feedback.is-visible { opacity: 1; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-lg);
+      }
+      .sticker-card--lg { padding: var(--space-lg); }
+      .result-hero { grid-template-columns: 1fr; }
+      .option-btn { padding: var(--space-md); }
+      .question-footer { flex-direction: column; align-items: stretch; }
+      .nav-group { justify-content: space-between; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <!-- Streamlined Poster / QR Intro -->
+    <section class="sticker-card sticker-card--lg hero-panel" aria-labelledby="page-title">
+      <div class="hero-top">
+        <span class="kicker kicker--bubblegum">
+          <i data-lucide="sparkles" width="14" height="14" aria-hidden="true"></i>
+          Bookstall Self-Check
+        </span>
+        <div class="hero-meta-strip">
+          <span class="stat-pill"><span class="dot-mark dot-mark--pink"></span>10 Questions</span>
+          <span class="stat-pill"><span class="dot-mark dot-mark--sky"></span>2 Minutes</span>
+          <span class="stat-pill"><span class="dot-mark dot-mark--grape"></span>Instant Book Match</span>
+        </div>
+      </div>
+
+      <h1 id="page-title" class="display">Measure Your <em>Azadi</em> Quotient</h1>
+
+      <p class="hero-lead">
+        How many of your daily choices come from clear seeing—and how many come from inherited fear, comparison, or social scripts? Answer 10 quick questions to reveal your inner freedom score and the exact books to break those shackles.
+      </p>
+
+      <div class="hero-actions">
+        <button type="button" id="hero-start-btn" class="btn btn-primary" onclick="jumpToAssessment()">
+          <span>Start 10-Question Check</span>
+          <i data-lucide="arrow-down-right" width="18" height="18" aria-hidden="true"></i>
+        </button>
+        <span id="hero-status-pill" class="stat-pill" aria-live="polite">
+          <span class="dot-mark dot-mark--tangerine"></span>
+          <span id="hero-status-text">0 of 10 answered</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- 10-Question Interactive Self-Assessment -->
+    <section id="assessment-stage" class="assessment-stage" aria-labelledby="assessment-heading">
+      <div class="sticker-card progress-panel">
+        <div class="progress-header">
+          <h2 id="assessment-heading">Your 10-Question Check</h2>
+          <span id="progress-label" class="progress-count" aria-live="polite">Question 1 of 10 · 0% complete</span>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <div id="step-pills" class="step-pills" role="navigation" aria-label="Question navigator"></div>
+      </div>
+
+      <article id="question-card" class="sticker-card sticker-card--lg question-card" aria-live="polite">
+        <div class="question-meta">
+          <span id="question-theme-pill" class="kicker kicker--grape">Success &amp; Approval</span>
+          <span id="question-number-pill" class="kicker kicker--sky">Question 1 / 10</span>
+        </div>
+
+        <h3 id="question-prompt" class="question-title">Loading question…</h3>
+
+        <div id="options-list" class="options-list" role="radiogroup" aria-labelledby="question-prompt"></div>
+
+        <div id="incomplete-notice" class="inline-notice" role="alert">
+          <span id="incomplete-notice-text">Please answer all 10 questions to calculate your Azadi Quotient.</span>
+          <button type="button" class="btn btn-soft" onclick="jumpToFirstUnanswered()">Jump to unanswered</button>
+        </div>
+
+        <div class="question-footer">
+          <div class="nav-group">
+            <button type="button" id="prev-btn" class="btn btn-soft" onclick="goPrevQuestion()">
+              <i data-lucide="arrow-left" width="18" height="18" aria-hidden="true"></i>
+              <span>Previous</span>
+            </button>
+            <button type="button" id="auto-advance-toggle" class="toggle-pill" aria-pressed="true" onclick="toggleAutoAdvance()">
+              <span class="toggle-dot" aria-hidden="true"></span>
+              <span>Auto-next</span>
+            </button>
+          </div>
+
+          <div class="nav-group">
+            <button type="button" id="next-btn" class="btn btn-primary" onclick="goNextOrFinish()">
+              <span id="next-btn-label">Next Question</span>
+              <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Instant Score Calculation & Tailored Book Recommendations -->
+    <section id="results-stage" class="results-stage is-hidden" aria-labelledby="results-heading">
+      <div class="sticker-card sticker-card--lg sticker-card--grape result-hero">
+        <div class="result-summary">
+          <span id="result-tier-badge" class="tier-badge tier-badge--t2">
+            <i data-lucide="award" width="15" height="15" aria-hidden="true"></i>
+            <span id="result-tier-name">Tier Name</span>
+          </span>
+          <h2 id="results-heading">Your Azadi Quotient Results</h2>
+          <p id="result-tier-summary">Summary of your current inner freedom profile.</p>
+
+          <div class="result-actions">
+            <button type="button" class="btn btn-secondary" onclick="reopenQuestions()">
+              <i data-lucide="pencil" width="16" height="16" aria-hidden="true"></i>
+              <span>Review Answers</span>
+            </button>
+            <button type="button" class="btn btn-soft" onclick="copyRecommendedBooks()">
+              <i data-lucide="copy" width="16" height="16" aria-hidden="true"></i>
+              <span>Copy Book Picks</span>
+            </button>
+            <button type="button" class="btn btn-soft" onclick="downloadResultSummary()">
+              <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+              <span>Save Summary</span>
+            </button>
+            <button type="button" id="reset-btn" class="btn btn-quiet" onclick="handleResetClick(this)">Retake Check</button>
+            <span id="copy-feedback" class="copy-feedback" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="score-box">
+          <span class="kicker kicker--bubblegum">Overall Azadi Quotient</span>
+          <div class="score-number-row">
+            <span id="result-pct" class="score-big">0%</span>
+            <span id="result-raw" class="score-raw">(0 / 30 pts)</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="result-score-bar" class="progress-fill"></div>
+          </div>
+          <p id="result-score-caption">Calculated from all 10 inner-freedom dimensions.</p>
+        </div>
+      </div>
+
+      <!-- 4 Freedom Dimensions Breakdown -->
+      <section class="sticker-card sticker-card--sky" aria-labelledby="pillars-heading">
+        <div class="section-head" style="margin-bottom: var(--space-md);">
+          <span class="kicker kicker--sky">Freedom Pillars</span>
+          <h3 id="pillars-heading">Where You Stand Across 4 Inner Dimensions</h3>
+        </div>
+        <div id="dimensions-grid" class="dimensions-grid"></div>
+      </section>
+
+      <!-- Tailored Book Recommendations -->
+      <section aria-labelledby="books-heading" style="display: grid; gap: var(--space-lg);">
+        <div class="section-head">
+          <span class="kicker kicker--bubblegum">Matched For Your Score</span>
+          <h2 id="books-heading">Recommended Books to Break Your Shackles</h2>
+          <p id="books-intro" style="color: var(--on-surface-variant);">
+            Pick these titles at the bookstall to work directly on the psychological patterns revealed by your answers.
+          </p>
+        </div>
+
+        <div id="recommended-books-grid" class="books-grid"></div>
+      </section>
+
+      <!-- Full 4-Tier to 9-Book Reference Map -->
+      <section class="sticker-card sticker-card--lg" aria-labelledby="tier-map-heading" style="display: grid; gap: var(--space-lg);">
+        <div class="section-head">
+          <span class="kicker kicker--tangerine">Complete Bookstall Guide</span>
+          <h2 id="tier-map-heading">Explore All 4 Score Tiers &amp; 9 Books</h2>
+          <p style="color: var(--on-surface-variant);">
+            Tap any Azadi Quotient tier below to see every book recommendation and the specific psychological shackle it dismantles.
+          </p>
+        </div>
+
+        <div id="tier-tabs" class="tier-tabs" role="tablist" aria-label="Score tiers"></div>
+        <div id="tier-explorer-grid" class="books-grid"></div>
+      </section>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const QUESTIONS = [
+      {
+        id: 1,
+        theme: `Success & Approval`,
+        pillar: `work`,
+        bookKey: `decoding-success`,
+        prompt: `When choosing a career path, major goal, or life milestone, what silently drives your decision most?`,
+        options: [
+          { key: `A`, score: 0, text: `What earns the fastest applause, status, and safety in society's eyes.` },
+          { key: `B`, score: 1, text: `Balancing what I want while avoiding criticism from family and peers.` },
+          { key: `C`, score: 2, text: `Genuine curiosity and learning, though comparison still creeps in.` },
+          { key: `D`, score: 3, text: `Clarity about why the work matters to me—even if no one applauds.` }
+        ]
+      },
+      {
+        id: 2,
+        theme: `Fear & Honesty`,
+        pillar: `clarity`,
+        bookKey: `truth-without-apology`,
+        prompt: `When an uncomfortable truth clashes with keeping peace or looking agreeable, how do you respond?`,
+        options: [
+          { key: `A`, score: 0, text: `I swallow the truth and say whatever keeps everyone comfortable.` },
+          { key: `B`, score: 1, text: `I hint around it politely, hoping someone else brings it up.` },
+          { key: `C`, score: 2, text: `I speak honestly one-on-one, though I hesitate in larger groups.` },
+          { key: `D`, score: 3, text: `I face and state the truth cleanly without drama or apology.` }
+        ]
+      },
+      {
+        id: 3,
+        theme: `Belief & Inquiry`,
+        pillar: `clarity`,
+        bookKey: `stupidity-spirituality`,
+        prompt: `What is your relationship with inherited rituals, superstitions, and traditional beliefs?`,
+        options: [
+          { key: `A`, score: 0, text: `I follow them out of fear that questioning them might invite misfortune.` },
+          { key: `B`, score: 1, text: `I perform them mechanically just to avoid friction at home.` },
+          { key: `C`, score: 2, text: `I question many of them, keeping a few out of habit or nostalgia.` },
+          { key: `D`, score: 3, text: `I test every belief against direct observation—none survive on fear.` }
+        ]
+      },
+      {
+        id: 4,
+        theme: `Love & Attachment`,
+        pillar: `love`,
+        bookKey: `prem-seekhna`,
+        prompt: `In close relationships, what feels most honest about how you experience love?`,
+        options: [
+          { key: `A`, score: 0, text: `Love means needing someone else to complete me and cure my loneliness.` },
+          { key: `B`, score: 1, text: `Love feels inseparable from emotional drama, jealousy, and reassurance.` },
+          { key: `C`, score: 2, text: `I try to give space, though fear of loss still stirs up tension.` },
+          { key: `D`, score: 3, text: `Real love is learned through self-understanding—it brings freedom, not grip.` }
+        ]
+      },
+      {
+        id: 5,
+        theme: `Partnership & Expectations`,
+        pillar: `love`,
+        bookKey: `on-marriage`,
+        prompt: `How do you view long-term partnership or marriage?`,
+        options: [
+          { key: `A`, score: 0, text: `A mandatory social milestone for financial security, status, and settling down.` },
+          { key: `B`, score: 1, text: `A trade-off where two people give up personal freedom for comfort.` },
+          { key: `C`, score: 2, text: `A companionship that takes conscious effort to stay free of routine rules.` },
+          { key: `D`, score: 3, text: `A voluntary bond between two self-aware people growing in clarity together.` }
+        ]
+      },
+      {
+        id: 6,
+        theme: `Guidance & Control`,
+        pillar: `love`,
+        bookKey: `on-parenting`,
+        prompt: `When guiding children or younger people, what shapes your instinct most?`,
+        options: [
+          { key: `A`, score: 0, text: `Shielding them from risk by steering them onto safe, conventional tracks.` },
+          { key: `B`, score: 1, text: `Measuring their progress against peers so they do not fall behind.` },
+          { key: `C`, score: 2, text: `Encouraging their interests while quietly worrying about stability.` },
+          { key: `D`, score: 3, text: `Offering attention and space without projecting my own fears or ambitions.` }
+        ]
+      },
+      {
+        id: 7,
+        theme: `Identity & Roles`,
+        pillar: `work`,
+        bookKey: `women-revolution`,
+        prompt: `How do you respond to rigid gender expectations and prescribed social roles?`,
+        options: [
+          { key: `A`, score: 0, text: `It feels safer to fit into expected roles than to invite judgment.` },
+          { key: `B`, score: 1, text: `I quietly resent narrow expectations, yet rarely challenge them openly.` },
+          { key: `C`, score: 2, text: `I push back against unfair scripts in my own personal choices.` },
+          { key: `D`, score: 3, text: `Conditioned roles do not define worth—autonomy and dignity come first.` }
+        ]
+      },
+      {
+        id: 8,
+        theme: `Consumption & Ecology`,
+        pillar: `contentment`,
+        bookKey: `climate-within`,
+        prompt: `When boredom, anxiety, or restlessness hits, how often do shopping, scrolling, or upgrades soothe you?`,
+        options: [
+          { key: `A`, score: 0, text: `Almost automatically—new purchases or endless feeds quickly numb the mood.` },
+          { key: `B`, score: 1, text: `Often, especially after exhausting days when I crave a quick reward.` },
+          { key: `C`, score: 2, text: `Sometimes, though I notice the relief fades fast and leaves clutter.` },
+          { key: `D`, score: 3, text: `Rarely—I look straight at my restlessness instead of consuming to cover it.` }
+        ]
+      },
+      {
+        id: 9,
+        theme: `Joy vs. Postponement`,
+        pillar: `contentment`,
+        bookKey: `joy`,
+        prompt: `Where does your sense of joy usually live?`,
+        options: [
+          { key: `A`, score: 0, text: `Always on the far side of the next achievement, paycheck, or vacation.` },
+          { key: `B`, score: 1, text: `In brief weekend escapes between long stretches of pressure and duty.` },
+          { key: `C`, score: 2, text: `In moments of flow, though nagging "what next?" thoughts still interrupt.` },
+          { key: `D`, score: 3, text: `Right now when inner conflict drops—joy isn't a future prize to earn.` }
+        ]
+      },
+      {
+        id: 10,
+        theme: `Inner Autonomy`,
+        pillar: `clarity`,
+        bookKey: `truth-without-apology`,
+        prompt: `If external expectations, fear of judgment, and old habits vanished tomorrow, how clear would your next step be?`,
+        options: [
+          { key: `A`, score: 0, text: `Completely lost—without outside scripts, I wouldn't know what to choose.` },
+          { key: `B`, score: 1, text: `Unsettled at first, needing time to tell my voice apart from others' voices.` },
+          { key: `C`, score: 2, text: `Fairly clear on core values, still untangling a few daily compromises.` },
+          { key: `D`, score: 3, text: `Quietly clear—freedom feels like lighter breathing, not emptiness.` }
+        ]
+      }
+    ];
+
+    const BOOKS = {
+      'truth-without-apology': {
+        title: `Truth without apology`,
+        tag: `Fear & Honesty`,
+        shackle: `Self-deception & people-pleasing`,
+        description: `Strips away polite excuses and fear-driven compromise so you can stop living for external approval and act with unshakeable clarity.`
+      },
+      'stupidity-spirituality': {
+        title: `Stupidity in name of Spirituality`,
+        tag: `Belief & Inquiry`,
+        shackle: `Superstition & blind ritualism`,
+        description: `Exposes comforting myths, mechanical rituals, and borrowed dogma masquerading as spirituality—replacing blind belief with sharp, fearless inquiry.`
+      },
+      'decoding-success': {
+        title: `Decoding Success`,
+        tag: `Work & Ambition`,
+        shackle: `Rat-race validation & borrowed goals`,
+        description: `Dismantles society's scoreboard of status, applause, and comparison so you can tell meaningful action apart from compulsive ambition.`
+      },
+      'on-marriage': {
+        title: `On Marriage`,
+        tag: `Partnership`,
+        shackle: `Transactional bonding & possessiveness`,
+        description: `Questions viewing marriage as a security contract or social obligation, pointing toward companionship built on mutual honesty and inner space.`
+      },
+      'prem-seekhna': {
+        title: `Prem Seekhna padta hein`,
+        tag: `Love & Attachment`,
+        shackle: `Mistaking dependency for love`,
+        description: `Shows why attachment, jealousy, and emotional neediness are not love—and why genuine love requires self-knowledge, clarity, and unlearning.`
+      },
+      'women-revolution': {
+        title: `Women Revolution`,
+        tag: `Identity & Autonomy`,
+        shackle: `Cultural scripts & gender conditioning`,
+        description: `Confronts inherited identity roles and subtle subordination, calling for fearless self-determination rooted in inner freedom rather than social labels.`
+      },
+      'on-parenting': {
+        title: `On Parenting`,
+        tag: `Guidance & Care`,
+        shackle: `Projecting fear & ambition onto children`,
+        description: `Frees nurturing from anxiety, comparison, and control so younger generations inherit curiosity and space instead of unexamined conditioning.`
+      },
+      'climate-within': {
+        title: `Climate Within`,
+        tag: `Ecology & Inner Void`,
+        shackle: `Compulsive consumption & inner restlessness`,
+        description: `Reveals how the ecological crisis outside mirrors our inner emptiness—showing why true sustainability begins when we stop consuming to numb discontent.`
+      },
+      'joy': {
+        title: `Joy`,
+        tag: `Present Freedom`,
+        shackle: `Postponing contentment to future milestones`,
+        description: `Breaks the illusion that happiness waits behind the next achievement or escape, revealing joy as the natural ease that remains when inner conflict ends.`
+      }
+    };
+
+    const TIERS = [
+      {
+        id: `t1`,
+        minPct: 0,
+        maxPct: 35,
+        rangeLabel: `0–35% · 0–10 pts`,
+        name: `Conditioned & Searching`,
+        badgeClass: `tier-badge--t1`,
+        summary: `External scripts, fear of judgment, and borrowed definitions of success currently carry heavy weight in your choices. The great news: seeing these invisible shackles clearly is the very first step toward dropping them.`,
+        bookKeys: [`truth-without-apology`, `stupidity-spirituality`, `decoding-success`]
+      },
+      {
+        id: `t2`,
+        minPct: 36,
+        maxPct: 60,
+        rangeLabel: `36–60% · 11–18 pts`,
+        name: `Questioning & Breaking Free`,
+        badgeClass: `tier-badge--t2`,
+        summary: `You already sense where social conditioning clashes with your authenticity, especially in relationships, love, and prescribed roles. Now is the moment to turn quiet questioning into clear, everyday boundaries.`,
+        bookKeys: [`on-marriage`, `prem-seekhna`, `women-revolution`]
+      },
+      {
+        id: `t3`,
+        minPct: 61,
+        maxPct: 83,
+        rangeLabel: `61–83% · 19–25 pts`,
+        name: `Awakening & Rebuilding`,
+        badgeClass: `tier-badge--t3`,
+        summary: `You think independently across most areas of life, yet subtle habits—like anxiety around guidance, consumption for comfort, or lingering comparison—still tug at your freedom.`,
+        bookKeys: [`on-parenting`, `climate-within`, `decoding-success`]
+      },
+      {
+        id: `t4`,
+        minPct: 84,
+        maxPct: 100,
+        rangeLabel: `84–100% · 26–30 pts`,
+        name: `Free & Unapologetic`,
+        badgeClass: `tier-badge--t4`,
+        summary: `Your choices flow largely from direct observation rather than fear or applause. Keep sharpening honest self-inquiry so inner freedom stays effortless, joyful, and alive in daily action.`,
+        bookKeys: [`joy`, `truth-without-apology`, `climate-within`]
+      }
+    ];
+
+    const PILLARS = [
+      { id: `clarity`, label: `Clarity & Truth`, questionIds: [2, 3, 10], fillClass: `lollipop-fill--pink` },
+      { id: `love`, label: `Love & Relationships`, questionIds: [4, 5, 6], fillClass: `lollipop-fill--grape` },
+      { id: `work`, label: `Work, Identity & Roles`, questionIds: [1, 7], fillClass: `lollipop-fill--sky` },
+      { id: `contentment`, label: `Contentment & Ecology`, questionIds: [8, 9], fillClass: `lollipop-fill--tangerine` }
+    ];
+
+    let appState = {
+      currentIndex: 0,
+      answers: {},
+      autoAdvance: true,
+      showResults: false,
+      activeExplorerTier: `t1`
+    };
+
+    let autoAdvanceTimer = null;
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Persistence fails safely if offline/unavailable
+      }
+    }
+
+    async function loadSavedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              currentIndex: typeof saved.currentIndex === `number` ? Math.max(0, Math.min(QUESTIONS.length - 1, saved.currentIndex)) : 0,
+              answers: saved.answers && typeof saved.answers === `object` ? saved.answers : {},
+              autoAdvance: typeof saved.autoAdvance === `boolean` ? saved.autoAdvance : true,
+              showResults: Boolean(saved.showResults),
+              activeExplorerTier: typeof saved.activeExplorerTier === `string` ? saved.activeExplorerTier : `t1`
+            };
+          }
+        }
+      } catch (err) {
+        // Ignore read error and use defaults
+      }
+    }
+
+    function getAnsweredCount() {
+      return QUESTIONS.reduce((acc, q) => (appState.answers[q.id] !== undefined ? acc + 1 : acc), 0);
+    }
+
+    function computeScoreStats() {
+      let raw = 0;
+      QUESTIONS.forEach((q) => {
+        const val = appState.answers[q.id];
+        if (typeof val === `number`) raw += val;
+      });
+      const maxRaw = QUESTIONS.length * 3;
+      const pct = Math.round((raw / maxRaw) * 100);
+      const tier = TIERS.find((t) => pct >= t.minPct && pct <= t.maxPct) || TIERS[0];
+      return { raw, maxRaw, pct, tier };
+    }
+
+    function findLowestQuestionBookKey(tierBookKeys) {
+      let lowestScore = 4;
+      let candidateKey = null;
+      QUESTIONS.forEach((q) => {
+        const ans = appState.answers[q.id];
+        if (typeof ans === `number` && ans < lowestScore && !tierBookKeys.includes(q.bookKey)) {
+          lowestScore = ans;
+          candidateKey = q.bookKey;
+        }
+      });
+      return lowestScore <= 1 ? candidateKey : null;
+    }
+
+    function renderHeroStatus() {
+      const count = getAnsweredCount();
+      const statusText = document.getElementById(`hero-status-text`);
+      const startBtn = document.getElementById(`hero-start-btn`);
+      if (statusText) {
+        statusText.textContent = count === QUESTIONS.length
+          ? `All 10 answered · Results ready`
+          : `${count} of ${QUESTIONS.length} answered`;
+      }
+      if (startBtn) {
+        const labelSpan = startBtn.querySelector(`span`);
+        if (labelSpan) {
+          if (appState.showResults && count === QUESTIONS.length) {
+            labelSpan.textContent = `View My Results`;
+          } else if (count > 0 && count < QUESTIONS.length) {
+            labelSpan.textContent = `Continue Assessment`;
+          } else {
+            labelSpan.textContent = `Start 10-Question Check`;
+          }
+        }
+      }
+    }
+
+    function renderProgressAndPills() {
+      const answeredCount = getAnsweredCount();
+      const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+      const progressFill = document.getElementById(`progress-fill`);
+      const progressWrap = document.getElementById(`progress-bar-wrap`);
+      const progressLabel = document.getElementById(`progress-label`);
+      const stepPillsEl = document.getElementById(`step-pills`);
+
+      if (progressFill) {
+        progressFill.style.transform = `scaleX(${answeredCount / QUESTIONS.length})`;
+      }
+      if (progressWrap) {
+        progressWrap.setAttribute(`aria-valuenow`, String(pct));
+      }
+      if (progressLabel) {
+        progressLabel.textContent = `Question ${appState.currentIndex + 1} of ${QUESTIONS.length} · ${pct}% complete`;
+      }
+
+      if (stepPillsEl) {
+        stepPillsEl.innerHTML = ``;
+        QUESTIONS.forEach((q, idx) => {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `step-pill`;
+          const isCurrent = idx === appState.currentIndex;
+          const isAnswered = appState.answers[q.id] !== undefined;
+          if (isAnswered) btn.classList.add(`is-answered`);
+          if (isCurrent) btn.classList.add(`is-current`);
+          btn.setAttribute(`aria-label`, `Question ${idx + 1}${isAnswered ? `, answered` : ``}`);
+          if (isCurrent) btn.setAttribute(`aria-current`, `step`);
+          btn.textContent = `${idx + 1}`;
+          btn.onclick = () => selectQuestionIndex(idx);
+          stepPillsEl.appendChild(btn);
+        });
+      }
+    }
+
+    function renderCurrentQuestion(animateCard) {
+      const q = QUESTIONS[appState.currentIndex];
+      if (!q) return;
+
+      const card = document.getElementById(`question-card`);
+      const themePill = document.getElementById(`question-theme-pill`);
+      const numberPill = document.getElementById(`question-number-pill`);
+      const promptEl = document.getElementById(`question-prompt`);
+      const optionsEl = document.getElementById(`options-list`);
+      const prevBtn = document.getElementById(`prev-btn`);
+      const nextBtnLabel = document.getElementById(`next-btn-label`);
+      const autoToggle = document.getElementById(`auto-advance-toggle`);
+      const notice = document.getElementById(`incomplete-notice`);
+
+      if (card) {
+        card.classList.remove(`sticker-card--sky`, `sticker-card--grape`, `is-entering`);
+        if (appState.currentIndex % 3 === 1) card.classList.add(`sticker-card--sky`);
+        if (appState.currentIndex % 3 === 2) card.classList.add(`sticker-card--grape`);
+        if (animateCard) {
+          void card.offsetWidth;
+          card.classList.add(`is-entering`);
+        }
+      }
+
+      if (themePill) themePill.textContent = q.theme;
+      if (numberPill) numberPill.textContent = `Question ${appState.currentIndex + 1} / ${QUESTIONS.length}`;
+      if (promptEl) promptEl.textContent = q.prompt;
+
+      if (optionsEl) {
+        optionsEl.innerHTML = ``;
+        const selectedVal = appState.answers[q.id];
+        q.options.forEach((opt) => {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `option-btn`;
+          btn.setAttribute(`role`, `radio`);
+          const isSelected = selectedVal === opt.score;
+          btn.setAttribute(`aria-checked`, isSelected ? `true` : `false`);
+          if (isSelected) btn.classList.add(`is-selected`);
+
+          const keyBadge = document.createElement(`span`);
+          keyBadge.className = `option-key`;
+          keyBadge.textContent = opt.key;
+
+          const textSpan = document.createElement(`span`);
+          textSpan.textContent = opt.text;
+
+          const checkBadge = document.createElement(`span`);
+          checkBadge.className = `option-check`;
+          checkBadge.setAttribute(`aria-hidden`, `true`);
+          checkBadge.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+
+          btn.appendChild(keyBadge);
+          btn.appendChild(textSpan);
+          btn.appendChild(checkBadge);
+          btn.onclick = () => chooseOption(q.id, opt.score);
+          optionsEl.appendChild(btn);
+        });
+      }
+
+      if (prevBtn) prevBtn.disabled = appState.currentIndex === 0;
+      if (nextBtnLabel) {
+        const isLast = appState.currentIndex === QUESTIONS.length - 1;
+        nextBtnLabel.textContent = isLast ? `Reveal My Azadi Quotient` : `Next Question`;
+      }
+      if (autoToggle) {
+        autoToggle.setAttribute(`aria-pressed`, appState.autoAdvance ? `true` : `false`);
+      }
+      if (notice && getAnsweredCount() === QUESTIONS.length) {
+        notice.classList.remove(`is-visible`);
+      }
+    }
+
+    function createBookCard(bookKey, isPersonalPick) {
+      const book = BOOKS[bookKey];
+      if (!book) return document.createElement(`div`);
+
+      const card = document.createElement(`article`);
+      card.className = `book-card`;
+
+      const badges = document.createElement(`div`);
+      badges.className = `book-badges`;
+
+      const tag = document.createElement(`span`);
+      tag.className = `kicker kicker--grape`;
+      tag.textContent = book.tag;
+      badges.appendChild(tag);
+
+      if (isPersonalPick) {
+        const pick = document.createElement(`span`);
+        pick.className = `kicker kicker--bubblegum`;
+        pick.textContent = `Targeted Shackle Pick`;
+        badges.appendChild(pick);
+      }
+
+      const title = document.createElement(`h3`);
+      title.textContent = book.title;
+
+      const shackleBox = document.createElement(`div`);
+      shackleBox.className = `shackle-box`;
+      const shackleLabel = document.createElement(`span`);
+      shackleLabel.className = `shackle-label`;
+      shackleLabel.textContent = `Shackle Addressed`;
+      const shackleText = document.createElement(`span`);
+      shackleText.textContent = book.shackle;
+      shackleBox.appendChild(shackleLabel);
+      shackleBox.appendChild(shackleText);
+
+      const desc = document.createElement(`p`);
+      desc.style.color = `var(--on-surface-variant)`;
+      desc.textContent = book.description;
+
+      card.appendChild(badges);
+      card.appendChild(title);
+      card.appendChild(shackleBox);
+      card.appendChild(desc);
+      return card;
+    }
+
+    function renderTierExplorer(tierId) {
+      appState.activeExplorerTier = tierId;
+      const tabsEl = document.getElementById(`tier-tabs`);
+      const gridEl = document.getElementById(`tier-explorer-grid`);
+
+      if (tabsEl) {
+        tabsEl.innerHTML = ``;
+        TIERS.forEach((tier) => {
+          const tab = document.createElement(`button`);
+          tab.type = `button`;
+          tab.className = `tier-tab`;
+          tab.setAttribute(`role`, `tab`);
+          const isActive = tier.id === tierId;
+          tab.setAttribute(`aria-selected`, isActive ? `true` : `false`);
+          if (isActive) tab.classList.add(`is-active`);
+          tab.textContent = `${tier.minPct}–${tier.maxPct}% · ${tier.name}`;
+          tab.onclick = () => {
+            renderTierExplorer(tier.id);
+            persistState();
+          };
+          tabsEl.appendChild(tab);
+        });
+      }
+
+      if (gridEl) {
+        const selectedTier = TIERS.find((t) => t.id === tierId) || TIERS[0];
+        gridEl.innerHTML = ``;
+        selectedTier.bookKeys.forEach((key) => {
+          gridEl.appendChild(createBookCard(key, false));
+        });
+      }
+    }
+
+    function renderResultsView() {
+      const { raw, maxRaw, pct, tier } = computeScoreStats();
+      const tierBadge = document.getElementById(`result-tier-badge`);
+      const tierName = document.getElementById(`result-tier-name`);
+      const tierSummary = document.getElementById(`result-tier-summary`);
+      const pctEl = document.getElementById(`result-pct`);
+      const rawEl = document.getElementById(`result-raw`);
+      const scoreBar = document.getElementById(`result-score-bar`);
+      const dimensionsGrid = document.getElementById(`dimensions-grid`);
+      const recGrid = document.getElementById(`recommended-books-grid`);
+
+      if (tierBadge) {
+        tierBadge.className = `tier-badge ${tier.badgeClass}`;
+      }
+      if (tierName) tierName.textContent = `${tier.name} (${tier.rangeLabel})`;
+      if (tierSummary) tierSummary.textContent = tier.summary;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (rawEl) rawEl.textContent = `(${raw} / ${maxRaw} pts)`;
+      if (scoreBar) {
+        requestAnimationFrame(() => {
+          scoreBar.style.transform = `scaleX(${pct / 100})`;
+        });
+      }
+
+      if (dimensionsGrid) {
+        dimensionsGrid.innerHTML = ``;
+        PILLARS.forEach((pillar) => {
+          const sum = pillar.questionIds.reduce((acc, id) => acc + (appState.answers[id] || 0), 0);
+          const max = pillar.questionIds.length * 3;
+          const pillarPct = Math.round((sum / max) * 100);
+
+          const item = document.createElement(`div`);
+          item.className = `dimension-item`;
+
+          const top = document.createElement(`div`);
+          top.className = `dimension-top`;
+          const lbl = document.createElement(`span`);
+          lbl.textContent = pillar.label;
+          const val = document.createElement(`span`);
+          val.className = `dimension-pct`;
+          val.textContent = `${pillarPct}%`;
+          top.appendChild(lbl);
+          top.appendChild(val);
+
+          const track = document.createElement(`div`);
+          track.className = `lollipop-track`;
+          const fill = document.createElement(`div`);
+          fill.className = `lollipop-fill ${pillar.fillClass}`;
+          track.appendChild(fill);
+
+          item.appendChild(top);
+          item.appendChild(track);
+          dimensionsGrid.appendChild(item);
+
+          requestAnimationFrame(() => {
+            fill.style.transform = `scaleX(${pillarPct / 100})`;
+          });
+        });
+      }
+
+      if (recGrid) {
+        recGrid.innerHTML = ``;
+        const extraPick = findLowestQuestionBookKey(tier.bookKeys);
+        tier.bookKeys.forEach((key) => {
+          recGrid.appendChild(createBookCard(key, false));
+        });
+        if (extraPick) {
+          recGrid.appendChild(createBookCard(extraPick, true));
+        }
+      }
+
+      if (!appState.activeExplorerTier) {
+        appState.activeExplorerTier = tier.id;
+      }
+      renderTierExplorer(tier.id);
+    }
+
+    function syncStageVisibility() {
+      const assessmentStage = document.getElementById(`assessment-stage`);
+      const resultsStage = document.getElementById(`results-stage`);
+      const allAnswered = getAnsweredCount() === QUESTIONS.length;
+
+      if (appState.showResults && allAnswered) {
+        if (assessmentStage) assessmentStage.classList.add(`is-hidden`);
+        if (resultsStage) resultsStage.classList.remove(`is-hidden`);
+        renderResultsView();
+      } else {
+        appState.showResults = false;
+        if (assessmentStage) assessmentStage.classList.remove(`is-hidden`);
+        if (resultsStage) resultsStage.classList.add(`is-hidden`);
+        renderProgressAndPills();
+        renderCurrentQuestion(false);
+      }
+      renderHeroStatus();
+    }
+
+    /* Hoisted interaction handlers for inline HTML attributes */
+    function jumpToAssessment() {
+      const targetId = appState.showResults && getAnsweredCount() === QUESTIONS.length
+        ? `results-stage`
+        : `assessment-stage`;
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function selectQuestionIndex(idx) {
+      if (autoAdvanceTimer) {
+        clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = null;
+      }
+      appState.currentIndex = Math.max(0, Math.min(QUESTIONS.length - 1, idx));
+      renderProgressAndPills();
+      renderCurrentQuestion(true);
+      persistState();
+    }
+
+    function chooseOption(questionId, score) {
+      if (autoAdvanceTimer) {
+        clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = null;
+      }
+      appState.answers[questionId] = score;
+      renderHeroStatus();
+      renderProgressAndPills();
+      renderCurrentQuestion(false);
+      persistState();
+
+      if (appState.autoAdvance) {
+        const isLast = appState.currentIndex === QUESTIONS.length - 1;
+        const allAnswered = getAnsweredCount() === QUESTIONS.length;
+        autoAdvanceTimer = setTimeout(() => {
+          if (!isLast) {
+            appState.currentIndex += 1;
+            renderProgressAndPills();
+            renderCurrentQuestion(true);
+            persistState();
+          } else if (allAnswered) {
+            appState.showResults = true;
+            syncStageVisibility();
+            persistState();
+            const res = document.getElementById(`results-stage`);
+            if (res) res.scrollIntoView({ behavior: `smooth`, block: `start` });
+          }
+        }, 260);
+      }
+    }
+
+    function goPrevQuestion() {
+      if (appState.currentIndex > 0) {
+        selectQuestionIndex(appState.currentIndex - 1);
+      }
+    }
+
+    function goNextOrFinish() {
+      if (appState.currentIndex < QUESTIONS.length - 1) {
+        selectQuestionIndex(appState.currentIndex + 1);
+        return;
+      }
+      const answered = getAnsweredCount();
+      if (answered < QUESTIONS.length) {
+        const notice = document.getElementById(`incomplete-notice`);
+        const noticeText = document.getElementById(`incomplete-notice-text`);
+        const remaining = QUESTIONS.length - answered;
+        if (noticeText) {
+          noticeText.textContent = `${remaining} question${remaining === 1 ? `` : `s`} still unanswered before calculating your score.`;
+        }
+        if (notice) notice.classList.add(`is-visible`);
+        return;
+      }
+      appState.showResults = true;
+      syncStageVisibility();
+      persistState();
+      const res = document.getElementById(`results-stage`);
+      if (res) res.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function jumpToFirstUnanswered() {
+      const idx = QUESTIONS.findIndex((q) => appState.answers[q.id] === undefined);
+      if (idx !== -1) {
+        const notice = document.getElementById(`incomplete-notice`);
+        if (notice) notice.classList.remove(`is-visible`);
+        selectQuestionIndex(idx);
+      }
+    }
+
+    function toggleAutoAdvance() {
+      appState.autoAdvance = !appState.autoAdvance;
+      const toggle = document.getElementById(`auto-advance-toggle`);
+      if (toggle) toggle.setAttribute(`aria-pressed`, appState.autoAdvance ? `true` : `false`);
+      persistState();
+    }
+
+    function reopenQuestions() {
+      appState.showResults = false;
+      syncStageVisibility();
+      persistState();
+      const stage = document.getElementById(`assessment-stage`);
+      if (stage) stage.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.remove(`btn-quiet`);
+        btn.classList.add(`btn-armed`);
+        btn.textContent = `Tap again to reset`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-armed`);
+            btn.classList.add(`btn-quiet`);
+            btn.textContent = `Retake Check`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-armed`);
+      btn.classList.add(`btn-quiet`);
+      btn.textContent = `Retake Check`;
+      appState = {
+        currentIndex: 0,
+        answers: {},
+        autoAdvance: appState.autoAdvance,
+        showResults: false,
+        activeExplorerTier: `t1`
+      };
+      syncStageVisibility();
+      persistState();
+      const stage = document.getElementById(`assessment-stage`);
+      if (stage) stage.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function buildSummaryText() {
+      const { raw, maxRaw, pct, tier } = computeScoreStats();
+      const extraPick = findLowestQuestionBookKey(tier.bookKeys);
+      const allKeys = extraPick ? [...tier.bookKeys, extraPick] : [...tier.bookKeys];
+      const bookLines = allKeys.map((k, idx) => {
+        const b = BOOKS[k];
+        return `${idx + 1}. ${b.title} — Addresses: ${b.shackle}`;
+      }).join(`\n`);
+      return `Azadi Quotient Self-Assessment Result\nScore: ${pct}% (${raw} / ${maxRaw} pts)\nTier: ${tier.name}\n\nRecommended Books:\n${bookLines}\n`;
+    }
+
+    function copyRecommendedBooks() {
+      const text = buildSummaryText();
+      const feedback = document.getElementById(`copy-feedback`);
+      const showMsg = (msg) => {
+        if (!feedback) return;
+        feedback.textContent = msg;
+        feedback.classList.add(`is-visible`);
+        setTimeout(() => feedback.classList.remove(`is-visible`), 2600);
+      };
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(text)
+          .then(() => showMsg(`Copied book list!`))
+          .catch(() => showMsg(`Use Save Summary to export`));
+      } else {
+        showMsg(`Use Save Summary to export`);
+      }
+    }
+
+    function downloadResultSummary() {
+      const text = buildSummaryText();
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: text,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `azadi-quotient-books.txt`
+        });
+        return;
+      }
+      const blob = new Blob([text], { type: `text/plain;charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = `azadi-quotient-books.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    document.addEventListener(`keydown`, (e) => {
+      if (appState.showResults) return;
+      const q = QUESTIONS[appState.currentIndex];
+      if (!q) return;
+      const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
+      const lower = e.key.toLowerCase();
+      if (Object.prototype.hasOwnProperty.call(keyMap, lower)) {
+        const opt = q.options[keyMap[lower]];
+        if (opt) chooseOption(q.id, opt.score);
+      } else if (e.key === `ArrowRight`) {
+        goNextOrFinish();
+      } else if (e.key === `ArrowLeft`) {
+        goPrevQuestion();
+      }
+    });
+
+    async function initApp() {
+      await loadSavedState();
+      syncStageVisibility();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
